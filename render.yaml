@@ -12,6 +12,12 @@ services:
         value: "30"
       - key: BVR_GEOCODE_RATE
         value: "5"
+      - key: BVR_SERVICE_CHART_RATE
+        value: "120"
+      - key: BVR_SERVICE_GEOCODE_RATE
+        value: "30"
+      - key: BVR_SERVICE_KEY
+        sync: false
       - key: BVR_MAX_BODY_BYTES
         value: "16384"
       - key: BVR_GEOCODER_CACHE_URL

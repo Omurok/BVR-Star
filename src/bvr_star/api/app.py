@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import secrets
 import time
 import uuid
 from collections import defaultdict, deque
@@ -37,7 +38,8 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type", "Accept"], allow_credentials=False,
+    allow_headers=["Content-Type", "Accept", "X-BVR-Service-Key"],
+    allow_credentials=False,
 )
 geocoder = NominatimGeocoder()
 service = ChartService(geocoder=geocoder)
@@ -73,6 +75,22 @@ def _allow(client: str, kind: str, limit: int) -> bool:
             return False
         bucket.append(now)
     return True
+
+
+def _rate_policy(request: Request, kind: str) -> tuple[str, int]:
+    """Return an isolated rate bucket for public or trusted service traffic."""
+
+    client = request.client.host if request.client else "unknown"
+    configured_key = os.getenv("BVR_SERVICE_KEY", "")
+    provided_key = request.headers.get("X-BVR-Service-Key", "")
+    trusted = bool(configured_key and secrets.compare_digest(provided_key, configured_key))
+    if trusted:
+        limit_name = "BVR_SERVICE_GEOCODE_RATE" if kind == "geocode" else "BVR_SERVICE_CHART_RATE"
+        default = "30" if kind == "geocode" else "120"
+        return "trusted-service", int(os.getenv(limit_name, default))
+    limit_name = "BVR_GEOCODE_RATE" if kind == "geocode" else "BVR_CHART_RATE"
+    default = "5" if kind == "geocode" else "30"
+    return f"public:{client}", int(os.getenv(limit_name, default))
 
 
 @app.middleware("http")
@@ -144,16 +162,16 @@ def config():
 
 @app.post("/v1/locations/resolve", tags=["locations"])
 async def resolve_birth_location(birth: BirthInput, request: Request):
-    client = request.client.host if request.client else "unknown"
-    if not _allow(client, "geocode", int(os.getenv("BVR_GEOCODE_RATE", "5"))):
+    client, limit = _rate_policy(request, "geocode")
+    if not _allow(client, "geocode", limit):
         return _error("RATE_LIMIT_EXCEEDED", "Location rate limit exceeded.", status=429)
     return await run_in_threadpool(resolve_location, birth, geocoder)
 
 
 @app.post("/v1/charts/calculate", tags=["charts"])
 async def calculate_chart(payload: ChartRequest, request: Request):
-    client = request.client.host if request.client else "unknown"
-    if not _allow(client, "chart", int(os.getenv("BVR_CHART_RATE", "30"))):
+    client, limit = _rate_policy(request, "chart")
+    if not _allow(client, "chart", limit):
         return _error("RATE_LIMIT_EXCEEDED", "Chart rate limit exceeded.", status=429)
     result = await run_in_threadpool(service.calculate, payload)
     return result.model_dump(mode="json")
@@ -166,8 +184,8 @@ async def calculate_chart(payload: ChartRequest, request: Request):
     summary="Calculate a BVR-Star chart for AI interpretation",
 )
 async def calculate_action_chart(payload: ActionChartRequest, request: Request):
-    client = request.client.host if request.client else "unknown"
-    if not _allow(client, "chart", int(os.getenv("BVR_CHART_RATE", "30"))):
+    client, limit = _rate_policy(request, "chart")
+    if not _allow(client, "chart", limit):
         return _error("RATE_LIMIT_EXCEEDED", "Chart rate limit exceeded.", status=429)
     result = await run_in_threadpool(service.calculate, payload.to_chart_request())
     return compact_ai_result(result)
@@ -213,8 +231,8 @@ async def calculate_ai_context(
         Query(description="Date used to select active dashas; defaults to the service date."),
     ] = None,
 ):
-    client = request.client.host if request.client else "unknown"
-    if not _allow(client, "chart", int(os.getenv("BVR_CHART_RATE", "30"))):
+    client, limit = _rate_policy(request, "chart")
+    if not _allow(client, "chart", limit):
         return _error("RATE_LIMIT_EXCEEDED", "Chart rate limit exceeded.", status=429)
     birth = BirthInput(
         date=birth_date,

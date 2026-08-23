@@ -105,6 +105,8 @@ BVR_EPHE_PATH=ephe uv run bvr-star serve --host 0.0.0.0 --port 8000
 
 地址解析只快取 `normalized place → geocoding candidates`，不保存完整出生 request、出生日期、出生時間或 IP。未設定 `BVR_GEOCODER_CACHE_URL` 時，服務使用程序內記憶體快取；設定 Redis 相容的 URL 後，會改用共享 Key Value 快取。`BVR_GEOCODER_CACHE_TTL_SECONDS` 預設為 30 天。
 
+公開 API 維持不需金鑰。若同一維運者另有受信任的服務端，可設定 `BVR_SERVICE_KEY`，並只從該服務端送出 `X-BVR-Service-Key`；符合的請求使用獨立的 `BVR_SERVICE_CHART_RATE` 與 `BVR_SERVICE_GEOCODE_RATE` 配額。金鑰不得放入瀏覽器、前端 JavaScript 或公開儲存庫；未提供或錯誤的金鑰仍依公開配額處理，不改變既有 API 相容性。
+
 Render Blueprint 會建立 `bvr-star-cache` Key Value，並自動注入 `BVR_GEOCODER_CACHE_URL`。Free Key Value 的資料可在重啟後消失，這只會造成 cache miss，服務會重新解析地址。
 
 Python：

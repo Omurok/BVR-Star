@@ -18,6 +18,8 @@ def public_config() -> dict:
             "request_body_bytes": int(os.getenv("BVR_MAX_BODY_BYTES", "16384")),
             "charts_per_ip_per_minute": int(os.getenv("BVR_CHART_RATE", "30")),
             "geocodes_per_ip_per_minute": int(os.getenv("BVR_GEOCODE_RATE", "5")),
+            "trusted_service_charts_per_minute": int(os.getenv("BVR_SERVICE_CHART_RATE", "120")),
+            "trusted_service_geocodes_per_minute": int(os.getenv("BVR_SERVICE_GEOCODE_RATE", "30")),
         },
         "privacy": "Requests and responses are not persisted by the application.",
         "disclaimer": "Traditional astrology calculation; not scientific, medical, legal, or financial advice.",
