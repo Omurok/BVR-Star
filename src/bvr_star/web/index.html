@@ -33,13 +33,26 @@
           </li>
           <li>
             <span class="trust-icon" aria-hidden="true">✓</span>
-            <span>本網站不儲存你的出生資料。</span>
+            <span>最近輸入只保留在這台裝置，不會寫入本站資料庫。</span>
           </li>
         </ul>
       </div>
 
       <div class="form-panel">
         <form id="chartForm" novalidate>
+          <div class="field-row birth-history" id="birthHistoryRow" hidden>
+            <label for="birthHistory">最近輸入</label>
+            <div class="field-control">
+              <div class="birth-history-picker">
+                <select id="birthHistory" name="birthHistory" aria-describedby="birthHistoryHelp">
+                  <option value="">選擇過去輸入的出生資料</option>
+                </select>
+                <button class="history-clear-button" id="clearBirthHistory" type="button">清除紀錄</button>
+              </div>
+              <p class="field-help" id="birthHistoryHelp">選取後會一次填入出生日期、時間與地點；紀錄只保存在這台裝置。</p>
+            </div>
+          </div>
+
           <div class="field-row">
             <label for="birthDate">出生日期</label>
             <div class="field-control">

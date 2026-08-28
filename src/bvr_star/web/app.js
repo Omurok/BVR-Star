@@ -17,8 +17,14 @@ const downloadButton = document.querySelector("#downloadButton");
 const resetButton = document.querySelector("#resetButton");
 const copyStatus = document.querySelector("#copyStatus");
 const advancedSettings = document.querySelector("#advancedSettings");
+const birthHistoryRow = document.querySelector("#birthHistoryRow");
+const birthHistorySelect = document.querySelector("#birthHistory");
+const clearBirthHistoryButton = document.querySelector("#clearBirthHistory");
 
 let currentResult = null;
+
+const BIRTH_HISTORY_STORAGE_KEY = "bvr-birth-history-v1";
+const BIRTH_HISTORY_LIMIT = 6;
 
 const planetNames = {
   sun: "太陽",
@@ -39,6 +45,107 @@ const warningMessages = {
 };
 
 class UserFacingError extends Error {}
+
+function normalizeBirthHistoryItem(item) {
+  if (!item || typeof item !== "object") return null;
+  const date = typeof item.date === "string" ? item.date.trim() : "";
+  const time = typeof item.time === "string" ? item.time.trim() : "";
+  const place = typeof item.place === "string" ? item.place.trim() : "";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !place || place.length > 500) return null;
+  if (time && !/^\d{2}:\d{2}(?::\d{2})?$/.test(time)) return null;
+  return {
+    date,
+    time,
+    place,
+    savedAt: Number.isFinite(item.savedAt) ? item.savedAt : 0,
+  };
+}
+
+function readBirthHistory() {
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(BIRTH_HISTORY_STORAGE_KEY) || "[]");
+    if (!Array.isArray(parsed)) return [];
+    return parsed.map(normalizeBirthHistoryItem).filter(Boolean).slice(0, BIRTH_HISTORY_LIMIT);
+  } catch {
+    return [];
+  }
+}
+
+function writeBirthHistory(history) {
+  try {
+    window.localStorage.setItem(BIRTH_HISTORY_STORAGE_KEY, JSON.stringify(history));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function birthHistoryLabel(item) {
+  const time = item.time || "時間未知";
+  const place = item.place.length > 48 ? `${item.place.slice(0, 47)}…` : item.place;
+  return `${item.date} · ${time} · ${place}`;
+}
+
+function renderBirthHistory() {
+  const history = readBirthHistory();
+  birthHistorySelect.replaceChildren();
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "選擇過去輸入的出生資料";
+  birthHistorySelect.append(placeholder);
+  history.forEach((item, index) => {
+    const option = document.createElement("option");
+    option.value = String(index);
+    option.textContent = birthHistoryLabel(item);
+    birthHistorySelect.append(option);
+  });
+  birthHistoryRow.hidden = history.length === 0;
+  return history;
+}
+
+function saveBirthHistory(birth) {
+  const item = normalizeBirthHistoryItem({
+    date: birth.date,
+    time: birth.time || "",
+    place: birth.place,
+    savedAt: Date.now(),
+  });
+  if (!item) return;
+  const duplicateKey = `${item.date}\n${item.time}\n${item.place.toLocaleLowerCase()}`;
+  const history = readBirthHistory().filter((saved) => (
+    `${saved.date}\n${saved.time}\n${saved.place.toLocaleLowerCase()}` !== duplicateKey
+  ));
+  writeBirthHistory([item, ...history].slice(0, BIRTH_HISTORY_LIMIT));
+  renderBirthHistory();
+}
+
+function applyBirthHistory() {
+  const index = Number.parseInt(birthHistorySelect.value, 10);
+  if (!Number.isInteger(index)) return;
+  const item = readBirthHistory()[index];
+  if (!item) {
+    renderBirthHistory();
+    return;
+  }
+  document.querySelector("#birthDate").value = item.date;
+  document.querySelector("#birthTime").value = item.time;
+  document.querySelector("#birthPlace").value = item.place;
+  document.querySelector("#latitude").value = "";
+  document.querySelector("#longitude").value = "";
+  document.querySelector("#timezone").value = "";
+  clearFormStatus();
+}
+
+function clearBirthHistory() {
+  try {
+    window.localStorage.removeItem(BIRTH_HISTORY_STORAGE_KEY);
+  } catch {
+    // The row still refreshes to reflect the currently readable storage state.
+  }
+  renderBirthHistory();
+  clearFormStatus();
+  formStatus.textContent = "最近輸入紀錄已從這台裝置清除。";
+}
 
 function fieldValue(id) {
   return document.querySelector(`#${id}`).value.trim();
@@ -355,6 +462,7 @@ async function calculate(event) {
     const data = await response.json().catch(() => null);
     if (!response.ok) throw new UserFacingError(apiErrorMessage(data, response.status));
     if (!data) throw new UserFacingError("計算服務沒有回傳可讀資料，請稍後再試。");
+    saveBirthHistory(payload.birth);
     renderResult(data);
   } catch (error) {
     if (error.name === "AbortError") {
@@ -375,3 +483,6 @@ chartForm.addEventListener("submit", calculate);
 copyButton.addEventListener("click", copyForAi);
 downloadButton.addEventListener("click", downloadJson);
 resetButton.addEventListener("click", resetForm);
+birthHistorySelect.addEventListener("change", applyBirthHistory);
+clearBirthHistoryButton.addEventListener("click", clearBirthHistory);
+renderBirthHistory();
