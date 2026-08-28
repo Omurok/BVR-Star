@@ -155,6 +155,11 @@ def gpt_action_schema():
     )
 
 
+@app.get("/report", response_class=HTMLResponse, include_in_schema=False)
+def personal_report():
+    return _asset_text("web", "report.html")
+
+
 @app.get("/v1/config", tags=["service"])
 def config():
     return public_config()

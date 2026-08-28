@@ -1,0 +1,2691 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#08121f">
+  <meta name="description" content="這份報告把星盤轉成日常語言，幫助你理解天賦、習慣、關係需求與生活節奏，並找到更適合自己的選擇。">
+  <title>星盤完整檔案 · 看懂你的內在運作方式</title>
+  <style>
+    :root {
+      --font-scale: 1;
+      --sidebar-width: 258px;
+      --topbar-height: 72px;
+      --content-max: 1220px;
+      --bg: #08121f;
+      --bg-deep: #060e19;
+      --surface: #0d1927;
+      --surface-soft: #122133;
+      --surface-strong: #192b3e;
+      --text: #e9e6dd;
+      --text-strong: #fffdf7;
+      --muted: #a0a9b5;
+      --faint: #6f7b8a;
+      --border: rgba(222, 230, 238, .13);
+      --border-strong: rgba(214, 171, 88, .42);
+      --gold: #d3a958;
+      --gold-strong: #f0c979;
+      --blue: #81aebd;
+      --success: #91b49a;
+      --warning: #c68c83;
+      --shadow: 0 28px 70px rgba(0, 0, 0, .28);
+      --radius-sm: 9px;
+      --radius-md: 16px;
+      --body-font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      --display-font: ui-serif, "Iowan Old Style", "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+      color-scheme: dark;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f2e9;
+      --bg-deep: #eee7dc;
+      --surface: #fffdf8;
+      --surface-soft: #eee8dd;
+      --surface-strong: #e3dacb;
+      --text: #30363c;
+      --text-strong: #171b20;
+      --muted: #68717a;
+      --faint: #8c918f;
+      --border: rgba(31, 38, 44, .13);
+      --border-strong: rgba(138, 96, 30, .38);
+      --gold: #946b27;
+      --gold-strong: #704d16;
+      --blue: #3f7782;
+      --success: #4e7458;
+      --warning: #98534d;
+      --shadow: 0 24px 56px rgba(73, 61, 43, .13);
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html {
+      min-width: 320px;
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--topbar-height) + 20px);
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 79% 2%, rgba(116, 167, 184, .07), transparent 31rem),
+        radial-gradient(circle at 20% 18%, rgba(211, 169, 88, .045), transparent 29rem),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--body-font);
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.72;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 12% 22%, rgba(255, 255, 255, .22) 0 1px, transparent 1.2px),
+        radial-gradient(circle at 82% 38%, rgba(255, 255, 255, .16) 0 1px, transparent 1.2px),
+        radial-gradient(circle at 48% 72%, rgba(255, 255, 255, .1) 0 1px, transparent 1.2px);
+      background-size: 320px 320px, 430px 430px, 510px 510px;
+      opacity: .22;
+    }
+
+    button,
+    input,
+    output { font: inherit; }
+
+    button,
+    a { -webkit-tap-highlight-color: transparent; }
+
+    button { color: inherit; }
+
+    a {
+      color: var(--blue);
+      text-decoration-thickness: 1px;
+      text-underline-offset: .2em;
+    }
+
+    a:hover { color: var(--gold-strong); }
+
+    :focus-visible {
+      outline: 2px solid var(--gold-strong);
+      outline-offset: 3px;
+    }
+
+    ::selection {
+      color: var(--text-strong);
+      background: color-mix(in srgb, var(--gold) 34%, transparent);
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 12px;
+      z-index: 1000;
+      padding: 9px 13px;
+      transform: translateY(-170%);
+      border-radius: var(--radius-sm);
+      background: var(--text-strong);
+      color: var(--bg);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .reading-progress {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 1000;
+      height: 3px;
+      pointer-events: none;
+    }
+
+    .reading-progress span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--gold-strong));
+      transition: width 100ms linear;
+    }
+
+    .icon-button,
+    .tool-button,
+    .primary-link,
+    .house-button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .icon-button {
+      display: inline-grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      padding: 9px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: transparent;
+      color: var(--muted);
+      transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+    }
+
+    .icon-button:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-strong);
+    }
+
+    .top-home-link {
+      display: inline-flex;
+      width: auto;
+      gap: 7px;
+      padding-inline: 13px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .icon-button svg,
+    .tool-button svg,
+    .primary-link svg,
+    .topic-icon svg,
+    .search-field svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .top-bar {
+      position: fixed;
+      inset: 0 0 auto var(--sidebar-width);
+      z-index: 95;
+      display: grid;
+      height: var(--topbar-height);
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 26px;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg-deep) 92%, transparent);
+      backdrop-filter: blur(20px);
+    }
+
+    .top-bar-actions {
+      display: flex;
+      grid-column: 3;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .mobile-menu-button { visibility: hidden; }
+
+    .brand {
+      display: inline-flex;
+      grid-column: 2;
+      align-items: center;
+      gap: 13px;
+      color: var(--text-strong);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 50%;
+      color: var(--gold-strong);
+      font-family: var(--display-font);
+      font-size: 20px;
+      box-shadow: inset 0 0 0 5px color-mix(in srgb, var(--gold) 7%, transparent);
+    }
+
+    .brand strong {
+      font-family: var(--display-font);
+      font-size: 17px;
+      letter-spacing: .03em;
+    }
+
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 98;
+      display: flex;
+      width: var(--sidebar-width);
+      flex-direction: column;
+      overflow: hidden;
+      border-right: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg-deep) 96%, transparent);
+      backdrop-filter: blur(22px);
+    }
+
+    .sidebar-head {
+      display: flex;
+      min-height: var(--topbar-height);
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-head strong {
+      color: var(--gold-strong);
+      font-size: 12px;
+      letter-spacing: .14em;
+    }
+
+    .sidebar-close { display: none; }
+
+    .sidebar-summary {
+      margin: 18px 20px 12px;
+      padding: 12px 0;
+      border-block: 1px solid var(--border);
+    }
+
+    .sidebar-summary div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 0;
+      font-size: 11px;
+    }
+
+    .sidebar-summary span {
+      color: var(--faint);
+      letter-spacing: .08em;
+    }
+
+    .sidebar-summary strong {
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .chapter-nav {
+      min-height: 0;
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 13px 18px;
+      scrollbar-color: var(--surface-strong) transparent;
+      scrollbar-width: thin;
+    }
+
+    .nav-group + .nav-group { margin-top: 18px; }
+
+    .nav-group-title {
+      margin: 0 9px 7px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .15em;
+    }
+
+    .chapter-list {
+      position: relative;
+      display: grid;
+      gap: 2px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .chapter-list::before {
+      position: absolute;
+      top: 17px;
+      bottom: 17px;
+      left: 16px;
+      width: 1px;
+      content: "";
+      background: var(--border);
+    }
+
+    .chapter-list a {
+      position: relative;
+      display: grid;
+      min-height: 39px;
+      grid-template-columns: 29px 1fr;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 8px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+
+    .chapter-list a::before {
+      position: absolute;
+      left: 12px;
+      width: 7px;
+      height: 7px;
+      content: "";
+      border: 1px solid var(--faint);
+      border-radius: 50%;
+      background: var(--bg-deep);
+    }
+
+    .chapter-list a > span:first-child {
+      color: var(--faint);
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 9px;
+      text-align: right;
+    }
+
+    .chapter-list a:hover,
+    .chapter-list a[aria-current="true"] {
+      background: var(--surface-soft);
+      color: var(--text-strong);
+    }
+
+    .chapter-list a[aria-current="true"]::before {
+      border-color: var(--gold-strong);
+      background: var(--gold-strong);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 12%, transparent);
+    }
+
+    .sidebar-tools {
+      display: grid;
+      gap: 8px;
+      padding: 15px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tool-button {
+      display: flex;
+      min-height: 38px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .tool-button:hover {
+      border-color: var(--border-strong);
+      color: var(--text-strong);
+    }
+
+    .tool-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      margin-left: var(--sidebar-width);
+      padding-top: var(--topbar-height);
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      max-width: var(--content-max);
+      min-height: calc(100vh - var(--topbar-height));
+      grid-template-columns: minmax(0, 1.15fr) minmax(330px, .85fr);
+      align-items: center;
+      gap: clamp(42px, 7vw, 92px);
+      margin: 0 auto;
+      padding: clamp(72px, 9vw, 122px) clamp(34px, 5vw, 72px);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: clamp(30px, 5vw, 72px);
+      bottom: 0;
+      left: clamp(30px, 5vw, 72px);
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, var(--gold), color-mix(in srgb, var(--gold) 18%, transparent));
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      margin: 0;
+      color: var(--text-strong);
+      font-family: var(--display-font);
+      font-size: clamp(44px, 5.2vw, 72px);
+      font-weight: 500;
+      letter-spacing: -.035em;
+      line-height: 1.12;
+    }
+
+    .hero-summary {
+      max-width: 730px;
+      margin: 28px 0 0;
+      color: var(--muted);
+      font-size: clamp(17px, 1.5vw, 20px);
+      line-height: 1.85;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin: 46px 0 0;
+      border-block: 1px solid var(--border);
+    }
+
+    .hero-facts div {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-facts div:nth-last-child(-n + 2) { border-bottom: 0; }
+    .hero-facts div:nth-child(odd) { padding-right: 22px; }
+    .hero-facts div:nth-child(even) {
+      padding-left: 22px;
+      border-left: 1px solid var(--border);
+    }
+
+    .hero-facts dt {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+    }
+
+    .hero-facts dd {
+      margin: 0;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 32px;
+    }
+
+    .primary-link {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--gold) 8%, transparent);
+      color: var(--gold-strong);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hero-visual {
+      display: grid;
+      align-content: center;
+      gap: 22px;
+    }
+
+    .astrolabe {
+      width: min(100%, 430px);
+      margin-inline: auto;
+      color: var(--gold);
+      filter: drop-shadow(0 24px 45px rgba(0, 0, 0, .16));
+    }
+
+    .astrolabe .orbit,
+    .astrolabe .axis {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1;
+      opacity: .44;
+    }
+
+    .astrolabe .axis { opacity: .14; }
+    .astrolabe .orbit-outer { stroke-dasharray: 3 9; }
+    .astrolabe .planet-orbit { fill: var(--bg); stroke: currentColor; stroke-width: 1.4; }
+    .astrolabe .planet-core { fill: currentColor; }
+    .astrolabe text { fill: var(--text-strong); font-family: var(--display-font); text-anchor: middle; }
+    .astrolabe .seal-sign { font-size: 52px; }
+    .astrolabe .seal-label { fill: var(--gold-strong); font-size: 16px; letter-spacing: .08em; }
+
+    .current-period {
+      padding: 18px 0;
+      border-block: 1px solid var(--border);
+    }
+
+    .current-period span {
+      display: block;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .14em;
+    }
+
+    .current-period strong {
+      display: block;
+      margin-top: 5px;
+      color: var(--text-strong);
+      font-family: var(--display-font);
+      font-size: 23px;
+      font-weight: 500;
+    }
+
+    .current-period small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    #report {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      padding: 0 clamp(34px, 5vw, 72px) 110px;
+    }
+
+    .report-section {
+      position: relative;
+      padding: clamp(76px, 9vw, 120px) 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: calc(var(--topbar-height) + 18px);
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 42px;
+    }
+
+    .section-number {
+      align-self: start;
+      padding-top: 11px;
+      color: var(--gold);
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: .13em;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      color: var(--text-strong);
+      font-family: var(--display-font);
+      font-size: clamp(32px, 3.5vw, 48px);
+      font-weight: 500;
+      letter-spacing: -.025em;
+      line-height: 1.2;
+    }
+
+    .section-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .collapse-icon { transition: transform 180ms ease; }
+    .report-section.is-collapsed .collapse-icon { transform: rotate(-90deg); }
+    .report-section.is-collapsed .section-body { display: none; }
+    .report-section.is-collapsed { padding: clamp(52px, 6vw, 78px) 0; }
+    .report-section.is-collapsed .section-heading { margin-bottom: 0; }
+
+    .section-intro {
+      max-width: 870px;
+      margin: -16px 0 44px 60px;
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1.78;
+    }
+
+    .report-section.is-collapsed .section-intro {
+      margin-top: 14px;
+      margin-bottom: 0;
+    }
+
+    .portrait-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(420px, .85fr);
+      gap: 54px;
+      padding: 26px 0 48px;
+      border-block: 1px solid var(--border-strong);
+    }
+
+    .portrait-core {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      align-content: start;
+      gap: 22px;
+      padding: 20px 0;
+    }
+
+    .portrait-symbol {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 50%;
+      color: var(--gold-strong);
+    }
+
+    .portrait-symbol svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.4;
+    }
+
+    .portrait-core h3 {
+      margin: 0;
+      color: var(--text-strong);
+      font-family: var(--display-font);
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .portrait-core p {
+      margin: 20px 0 0;
+      color: var(--muted);
+    }
+
+    .paired-lists {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-left: 1px solid var(--border);
+    }
+
+    .paired-list { padding: 18px 0 18px 30px; }
+    .paired-list + .paired-list { border-left: 1px solid var(--border); }
+
+    .paired-list h3,
+    .spectrum-heading h3,
+    .reflection-block h3,
+    .mini-chart-copy h3 {
+      margin: 0;
+      color: var(--gold-strong);
+      font-family: var(--display-font);
+      font-size: 22px;
+      font-weight: 550;
+    }
+
+    .paired-list ul,
+    .guidance-column ul {
+      margin: 17px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .paired-list li,
+    .guidance-column li {
+      position: relative;
+      padding-left: 16px;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .paired-list li + li,
+    .guidance-column li + li { margin-top: 8px; }
+
+    .paired-list li::before,
+    .guidance-column li::before {
+      position: absolute;
+      top: .72em;
+      left: 0;
+      width: 4px;
+      height: 4px;
+      content: "";
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .spectrum-block { padding: 42px 0 10px; }
+
+    .spectrum-heading p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .spectrum-list {
+      display: grid;
+      gap: 22px;
+      margin-top: 28px;
+    }
+
+    .spectrum-item { display: grid; gap: 8px; }
+
+    .spectrum-labels {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .spectrum-track {
+      position: relative;
+      height: 3px;
+      margin: 0 7px;
+      background: var(--surface-strong);
+    }
+
+    .spectrum-track::before {
+      position: absolute;
+      top: 50%;
+      left: var(--spectrum-position, 50%);
+      width: 16px;
+      height: 16px;
+      content: "";
+      transform: translate(-50%, -50%);
+      border: 2px solid var(--bg);
+      border-radius: 50%;
+      background: var(--gold-strong);
+      box-shadow: 0 0 0 1px var(--gold), 0 0 18px color-mix(in srgb, var(--gold) 28%, transparent);
+    }
+
+    .spectrum-item[data-position="left"] { --spectrum-position: 8%; }
+    .spectrum-item[data-position="lean-left"] { --spectrum-position: 28%; }
+    .spectrum-item[data-position="center-left"] { --spectrum-position: 40%; }
+    .spectrum-item[data-position="center"] { --spectrum-position: 50%; }
+    .spectrum-item[data-position="center-right"] { --spectrum-position: 60%; }
+    .spectrum-item[data-position="lean-right"] { --spectrum-position: 72%; }
+    .spectrum-item[data-position="right"] { --spectrum-position: 92%; }
+
+    .spectrum-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .appearance-card {
+      margin-top: 42px;
+      padding: clamp(26px, 4vw, 42px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background:
+        linear-gradient(135deg, color-mix(in srgb, var(--gold) 7%, transparent), transparent 42%),
+        color-mix(in srgb, var(--surface) 72%, transparent);
+    }
+
+    .appearance-card > header {
+      display: grid;
+      grid-template-columns: minmax(190px, .6fr) 1.4fr;
+      gap: clamp(24px, 5vw, 68px);
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .appearance-card h3 {
+      margin: 0;
+      color: var(--gold-strong);
+      font-family: var(--display-font);
+      font-size: clamp(25px, 3vw, 36px);
+      font-weight: 520;
+      line-height: 1.35;
+    }
+
+    .appearance-card header p,
+    .appearance-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .appearance-traits {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 clamp(28px, 4vw, 54px);
+      margin: 0;
+      padding: 25px 0 6px;
+      list-style: none;
+    }
+
+    .appearance-traits li {
+      position: relative;
+      padding: 11px 0 11px 20px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .appearance-traits li::before {
+      position: absolute;
+      top: 19px;
+      left: 0;
+      width: 5px;
+      height: 5px;
+      content: "";
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .appearance-summary {
+      margin: 25px 0 0;
+      color: var(--text-strong);
+      font-family: var(--display-font);
+      font-size: clamp(18px, 2vw, 23px);
+      line-height: 1.65;
+    }
+
+    .appearance-card .evidence-details { margin-top: 17px; }
+
+    .theme-list { border-top: 1px solid var(--border); }
+
+    .theme-item {
+      display: grid;
+      grid-template-columns: minmax(260px, .75fr) minmax(0, 1.5fr);
+      gap: clamp(34px, 5vw, 68px);
+      padding: 39px 0 42px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .theme-copy h3 {
+      margin: 0;
+      color: var(--text-strong);
+      font-family: var(--display-font);
+      font-size: clamp(23px, 2.3vw, 32px);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .theme-copy p {
+      margin: 15px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .guidance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-left: 1px solid var(--border);
+    }
+
+    .guidance-column { padding: 0 24px; }
+    .guidance-column + .guidance-column { border-left: 1px solid var(--border); }
+
+    .guidance-column h4 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: .08em;
+    }
+
+    .guidance-column h4 svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+    }
+
+    .evidence-details,
+    .archive-details {
+      grid-column: 2;
+      margin-top: -13px;
+    }
+
+    .evidence-details summary,
+    .archive-details summary,
+    .raw-details summary {
+      display: flex;
+      min-height: 43px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    .evidence-details summary::after,
+    .archive-details summary::after,
+    .raw-details summary::after {
+      width: 8px;
+      height: 8px;
+      content: "";
+      transform: rotate(45deg);
+      border-right: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+      transition: transform 160ms ease;
+    }
+
+    details[open] > summary::after { transform: rotate(225deg) translate(-2px, -2px); }
+
+    .evidence-details p {
+      margin: 0;
+      padding: 13px 0 0;
+      color: var(--faint);
+      font-size: 11px;
+    }
+
+    .timeline-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin: 22px 0 0;
+      padding-top: 1px;
+    }
+
+    .timeline-track::before {
+      position: absolute;
+      top: 35px;
+      right: 0;
+      left: 0;
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, var(--gold), var(--border-strong), var(--gold));
+    }
+
+    .horizon-node {
+      position: relative;
+      min-width: 0;
+      padding: 0 clamp(18px, 3vw, 38px) 30px;
+    }
+
+    .horizon-node + .horizon-node { border-left: 1px solid var(--border); }
+
+    .horizon-head {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      height: 70px;
+      grid-template-columns: auto 1fr;
+      align-items: start;
+      gap: 12px;
+    }
+
+    .horizon-dot {
+      width: 17px;
+      height: 17px;
+      margin-top: 27px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      background: var(--bg);
+    }
+
+    .horizon-node:first-child .horizon-dot {
+      width: 25px;
+      height: 25px;
+      margin-top: 23px;
+      border: 5px solid var(--bg);
+      background: var(--gold-strong);
+      box-shadow: 0 0 0 2px var(--gold), 0 0 22px color-mix(in srgb, var(--gold) 26%, transparent);
+    }
+
+    .horizon-head div { padding-top: 0; }
+
+    .horizon-head strong {
+      display: block;
+      color: var(--gold-strong);
+      font-family: var(--display-font);
+      font-size: 22px;
+      font-weight: 550;
+    }
+
+    .horizon-head small { color: var(--faint); font-size: 10px; }
+
+    .horizon-rows { border-top: 1px solid var(--border); }
+
+    .horizon-row {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 13px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .horizon-row span {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    .horizon-row p { margin: 0; color: var(--text); font-size: 13px; }
+
+    .reflection-block {
+      margin-top: 52px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .reflection-block > p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+
+    .reflection-rail {
+      position: relative;
+      display: grid;
+      grid-auto-columns: minmax(205px, 1fr);
+      grid-auto-flow: column;
+      gap: 0;
+      overflow-x: auto;
+      margin-top: 27px;
+      padding: 17px 0 7px;
+      scroll-snap-type: x mandatory;
+      scrollbar-color: var(--surface-strong) transparent;
+    }
+
+    .reflection-rail::before {
+      position: absolute;
+      top: 25px;
+      right: 0;
+      left: 0;
+      height: 1px;
+      content: "";
+      background: var(--gold);
+    }
+
+    .reflection-point {
+      position: relative;
+      min-height: 170px;
+      padding: 27px 22px 15px 0;
+      scroll-snap-align: start;
+    }
+
+    .reflection-point::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 15px;
+      height: 15px;
+      content: "";
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      background: var(--bg);
+    }
+
+    .reflection-point time { color: var(--muted); font-size: 11px; }
+    .reflection-point strong { display: block; margin-top: 6px; color: var(--text-strong); font-size: 14px; }
+    .reflection-point p { margin: 10px 0 0; color: var(--faint); font-size: 12px; }
+
+    .raw-details,
+    .archive-details {
+      margin-top: 30px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--surface) 48%, transparent);
+    }
+
+    .raw-details > summary,
+    .archive-details > summary { padding: 13px 17px; color: var(--text); }
+
+    .details-content { padding: 0 17px 20px; }
+
+    .details-content + .details-content { border-top: 1px solid var(--border); }
+
+    .details-content h3 {
+      margin: 25px 0 12px;
+      color: var(--gold-strong);
+      font-family: var(--display-font);
+      font-size: 20px;
+      font-weight: 550;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-top: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th,
+    td {
+      padding: 12px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: .06em;
+    }
+
+    td { color: var(--muted); }
+
+    .chart-main-grid {
+      display: grid;
+      grid-template-columns: minmax(440px, 1.25fr) minmax(280px, .75fr);
+      gap: clamp(36px, 5vw, 64px);
+      align-items: center;
+    }
+
+    .vedic-chart {
+      position: relative;
+      width: min(100%, 650px);
+      aspect-ratio: 1;
+      color: var(--gold);
+      isolation: isolate;
+    }
+
+    .vedic-chart-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      fill: color-mix(in srgb, var(--surface) 34%, transparent);
+      stroke: currentColor;
+      stroke-width: 1.35;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .house-button {
+      position: absolute;
+      z-index: 2;
+      display: grid;
+      width: 22%;
+      min-height: 52px;
+      place-content: center;
+      padding: 6px;
+      transform: translate(-50%, -50%);
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      text-align: center;
+      transition: color 160ms ease, background 160ms ease;
+    }
+
+    .house-button:hover,
+    .house-button.is-selected {
+      background: color-mix(in srgb, var(--gold) 9%, transparent);
+      color: var(--text-strong);
+    }
+
+    .house-button .house-number {
+      color: var(--faint);
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 9px;
+    }
+
+    .house-button strong {
+      color: var(--gold-strong);
+      font-family: var(--display-font);
+      font-size: clamp(13px, 1.45vw, 18px);
+      font-weight: 550;
+    }
+
+    .house-button small {
+      overflow: hidden;
+      color: var(--text);
+      font-size: clamp(8px, .9vw, 11px);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .house-1 { top: 22%; left: 50%; }
+    .house-2 { top: 10%; left: 25%; }
+    .house-3 { top: 27%; left: 10%; }
+    .house-4 { top: 50%; left: 25%; }
+    .house-5 { top: 73%; left: 10%; }
+    .house-6 { top: 90%; left: 25%; }
+    .house-7 { top: 78%; left: 50%; }
+    .house-8 { top: 90%; left: 75%; }
+    .house-9 { top: 73%; left: 90%; }
+    .house-10 { top: 50%; left: 75%; }
+    .house-11 { top: 27%; left: 90%; }
+    .house-12 { top: 10%; left: 75%; }
+
+    .chart-side { display: grid; gap: 0; }
+
+    .chart-callout {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 17px;
+      padding: 23px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topic-icon {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 50%;
+      color: var(--gold-strong);
+    }
+
+    .chart-callout h3 {
+      margin: 0;
+      color: var(--gold-strong);
+      font-family: var(--display-font);
+      font-size: 20px;
+      font-weight: 550;
+    }
+
+    .chart-callout p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+
+    .house-readout {
+      margin-top: 14px;
+      padding: 13px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .house-readout strong { color: var(--gold-strong); }
+
+    .mini-chart-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      margin-top: 50px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .mini-chart {
+      display: grid;
+      grid-template-columns: minmax(190px, .7fr) minmax(180px, 1fr);
+      align-items: center;
+      gap: 28px;
+      padding-right: 34px;
+    }
+
+    .mini-chart + .mini-chart {
+      padding-right: 0;
+      padding-left: 34px;
+      border-left: 1px solid var(--border);
+    }
+
+    .vedic-chart.is-compact { width: min(100%, 230px); }
+    .vedic-chart.is-compact .house-button { width: 27%; min-height: 32px; padding: 2px; }
+    .vedic-chart.is-compact .house-button strong { font-size: 10px; }
+    .vedic-chart.is-compact .house-button small { font-size: 7px; }
+    .vedic-chart.is-compact .house-number { display: none; }
+
+    .mini-chart-copy p { margin: 9px 0 0; color: var(--muted); font-size: 12px; }
+
+    .about-note {
+      padding: 24px 0;
+      border-block: 1px solid var(--border-strong);
+      color: var(--muted);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 30px;
+    }
+
+    .archive-details { margin: 0; }
+    .archive-details.wide { grid-column: 1 / -1; }
+    .details-list { margin: 0; padding-left: 20px; color: var(--muted); font-size: 13px; }
+    .details-list li + li { margin-top: 7px; }
+
+    .site-footer {
+      display: flex;
+      max-width: var(--content-max);
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin: 0 auto;
+      padding: 28px clamp(34px, 5vw, 72px) 48px;
+      color: var(--faint);
+      font-size: 10px;
+    }
+
+    .site-footer strong { color: var(--gold); font-weight: 650; }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 96;
+      background: rgba(0, 0, 0, .58);
+      backdrop-filter: blur(3px);
+    }
+
+    .search-dialog {
+      width: min(760px, calc(100% - 32px));
+      max-height: min(760px, calc(100vh - 32px));
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .search-dialog::backdrop {
+      background: rgba(2, 7, 13, .72);
+      backdrop-filter: blur(5px);
+    }
+
+    .search-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-head h2 {
+      margin: 0;
+      color: var(--text-strong);
+      font-family: var(--display-font);
+      font-size: 25px;
+      font-weight: 550;
+    }
+
+    .search-content { padding: 20px 22px 24px; }
+
+    .search-field {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--muted);
+      background: var(--bg);
+    }
+
+    .search-field input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text-strong);
+      font-size: 15px;
+    }
+
+    .search-status { margin: 13px 0 0; color: var(--muted); font-size: 12px; }
+    .search-results { max-height: 480px; margin: 15px 0 0; padding: 0; overflow-y: auto; list-style: none; }
+    .search-results li + li { border-top: 1px solid var(--border); }
+
+    .search-result-link {
+      display: block;
+      padding: 14px 0;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .search-result-link strong { color: var(--text-strong); }
+    .search-result-link p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .search-result-link mark { background: color-mix(in srgb, var(--gold) 24%, transparent); color: var(--text-strong); }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      z-index: 110;
+      max-width: min(360px, calc(100% - 44px));
+      padding: 11px 15px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--surface-strong);
+      color: var(--text-strong);
+      box-shadow: var(--shadow);
+      font-size: 12px;
+    }
+
+    .scroll-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 80;
+    }
+
+    .error-state {
+      max-width: 740px;
+      margin: 18vh auto;
+      padding: 32px;
+      border: 1px solid var(--warning);
+      color: var(--text);
+    }
+
+    .error-state h1 { font-family: var(--display-font); color: var(--text-strong); }
+
+    .error-state .primary-link { margin-top: 18px; }
+
+    @media (max-width: 1120px) {
+      .portrait-grid { grid-template-columns: 1fr; }
+      .paired-lists { border-top: 1px solid var(--border); border-left: 0; }
+      .theme-item { grid-template-columns: 1fr; }
+      .evidence-details { grid-column: 1; }
+      .guidance-grid { border-left: 0; }
+      .chart-main-grid { grid-template-columns: 1fr; }
+      .chart-side { grid-template-columns: repeat(2, 1fr); column-gap: 28px; }
+      .chart-callout:nth-last-child(-n + 2) { border-bottom: 0; }
+    }
+
+    @media (max-width: 960px) {
+      :root { --sidebar-width: min(320px, 88vw); }
+      body.is-menu-open { overflow: hidden; }
+      .top-bar { left: 0; padding: 0 15px; }
+      .mobile-menu-button { visibility: visible; justify-self: start; }
+      .sidebar {
+        transform: translateX(-104%);
+        box-shadow: var(--shadow);
+        transition: transform 220ms ease;
+      }
+      body.is-menu-open .sidebar { transform: translateX(0); }
+      .sidebar-close { display: inline-grid; }
+      .page-shell { margin-left: 0; }
+      .hero { min-height: auto; padding-top: 68px; }
+      .site-footer { margin-left: 0; }
+    }
+
+    @media (max-width: 760px) {
+      .brand strong { font-size: 14px; }
+      .top-bar { grid-template-columns: 46px minmax(0, 1fr) auto; }
+      .brand { justify-self: center; }
+      .top-bar-actions { gap: 6px; }
+      .top-bar-actions .icon-button { width: 40px; height: 40px; }
+      .top-search-button { display: none; }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 42px;
+        padding: 52px 22px 76px;
+      }
+      .hero h1 { font-size: clamp(42px, 13vw, 60px); }
+      .hero-summary { font-size: 16px; }
+      .hero-facts { grid-template-columns: 1fr; margin-top: 34px; }
+      .hero-facts div,
+      .hero-facts div:nth-child(odd),
+      .hero-facts div:nth-child(even) {
+        padding: 13px 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+        border-left: 0;
+      }
+      .hero-facts div:last-child { border-bottom: 0; }
+      .hero-actions { justify-content: space-between; }
+      .hero-visual { margin-top: -8px; }
+      .astrolabe { width: min(86vw, 390px); }
+      #report { padding: 0 22px 74px; }
+      .report-section { padding: 68px 0; }
+      .section-heading { grid-template-columns: 30px 1fr auto; gap: 10px; margin-bottom: 34px; }
+      .section-number { font-size: 10px; }
+      .section-heading h2 { font-size: clamp(30px, 9vw, 40px); }
+      .section-actions .copy-section { display: none; }
+      .section-intro { margin: -6px 0 35px 40px; font-size: 17px; }
+      .report-section.is-collapsed .section-intro { margin-top: 12px; margin-bottom: 0; }
+      .portrait-grid { gap: 26px; }
+      .portrait-core { grid-template-columns: 42px 1fr; gap: 14px; }
+      .portrait-symbol { width: 40px; height: 40px; }
+      .paired-lists { grid-template-columns: 1fr; }
+      .paired-list { padding: 22px 0; }
+      .paired-list + .paired-list { border-top: 1px solid var(--border); border-left: 0; }
+      .reflection-rail {
+        grid-auto-columns: auto;
+        grid-auto-flow: row;
+        overflow-x: visible;
+        padding: 2px 0 0 28px;
+        scroll-snap-type: none;
+      }
+      .reflection-rail::before {
+        top: 9px;
+        right: auto;
+        bottom: 30px;
+        left: 7px;
+        width: 1px;
+        height: auto;
+      }
+      .reflection-point { min-height: 0; padding: 0 0 30px; }
+      .reflection-point::before { top: 2px; left: -28px; }
+      .appearance-card { padding: 26px 22px; }
+      .appearance-card > header,
+      .appearance-traits { grid-template-columns: 1fr; }
+      .appearance-card > header { gap: 12px; }
+      .guidance-grid { grid-template-columns: 1fr; }
+      .guidance-column { padding: 18px 0; }
+      .guidance-column + .guidance-column { border-top: 1px solid var(--border); border-left: 0; }
+      .timeline-track { grid-template-columns: 1fr; padding-left: 18px; }
+      .timeline-track::before { top: 0; right: auto; bottom: 0; left: 25px; width: 1px; height: auto; }
+      .horizon-node { padding: 0 0 38px 34px; }
+      .horizon-node + .horizon-node { border-left: 0; }
+      .horizon-head { height: 67px; }
+      .horizon-dot { margin-left: -42px; }
+      .horizon-node:first-child .horizon-dot { margin-left: -46px; }
+      .chart-side { grid-template-columns: 1fr; }
+      .chart-callout:nth-last-child(-n + 2) { border-bottom: 1px solid var(--border); }
+      .chart-main-grid { gap: 30px; }
+      .house-button { width: 27%; }
+      .house-button strong { font-size: clamp(10px, 3vw, 14px); }
+      .mini-chart-grid { grid-template-columns: 1fr; }
+      .mini-chart,
+      .mini-chart + .mini-chart {
+        grid-template-columns: minmax(140px, .65fr) 1fr;
+        padding: 24px 0;
+        border-left: 0;
+      }
+      .mini-chart + .mini-chart { border-top: 1px solid var(--border); }
+      .about-grid { grid-template-columns: 1fr; }
+      .archive-details.wide { grid-column: auto; }
+      .site-footer { align-items: flex-start; flex-direction: column; padding: 26px 22px 40px; }
+      .scroll-top { right: 14px; bottom: 14px; }
+    }
+
+    @media (max-width: 480px) {
+      .brand-mark { width: 35px; height: 35px; font-size: 18px; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .primary-link { justify-content: center; }
+      .portrait-core h3 { font-size: 27px; }
+      .spectrum-labels { font-size: 12px; }
+      .mini-chart,
+      .mini-chart + .mini-chart { grid-template-columns: 1fr; }
+      .vedic-chart.is-compact { margin-inline: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+
+    @media print {
+      :root {
+        --bg: #fff;
+        --surface: #fff;
+        --surface-soft: #f5f5f5;
+        --text: #222;
+        --text-strong: #000;
+        --muted: #444;
+        --faint: #666;
+        --border: rgba(0, 0, 0, .18);
+        --border-strong: rgba(0, 0, 0, .35);
+        --gold: #6d4a13;
+        --gold-strong: #4b310a;
+      }
+      body { background: #fff; font-size: 10pt; }
+      body::before,
+      .top-bar,
+      .sidebar,
+      .reading-progress,
+      .section-actions,
+      .scroll-top,
+      .toast { display: none !important; }
+      .page-shell { margin: 0; padding: 0; }
+      .hero { min-height: auto; grid-template-columns: 1.2fr .8fr; padding: 15mm 10mm; break-after: page; }
+      #report { max-width: none; padding: 0 10mm; }
+      .report-section { padding: 10mm 0; break-before: page; }
+      .section-heading { grid-template-columns: 30px 1fr; margin-bottom: 7mm; }
+      .section-heading h2 { font-size: 28pt; }
+      .section-intro { margin-left: 40px; }
+      .theme-item,
+      .chart-main-grid { break-inside: avoid; }
+      .report-section.is-collapsed .section-body { display: block; }
+      details > * { display: block !important; }
+      details > summary { display: none !important; }
+      .site-footer { max-width: none; padding: 8mm 10mm; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"><span></span></div>
+  <a class="skip-link" href="#report">跳到完整報告</a>
+
+  <header class="top-bar" aria-label="閱讀工具列">
+    <button id="mobile-menu-button" class="icon-button mobile-menu-button" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="開啟章節目錄">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="#top" aria-label="回到頁首">
+      <span class="brand-mark">R</span>
+      <strong id="brand-title">星盤完整檔案</strong>
+    </a>
+    <div class="top-bar-actions">
+      <a class="icon-button top-home-link" data-home-link href="/" aria-label="回首頁" title="回首頁">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 10 8-7 8 7v10h-6v-6h-4v6H4Z"/></svg>
+        <span>回首頁</span>
+      </a>
+      <button class="icon-button top-search-button" type="button" data-action="open-search" aria-label="搜尋全文">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      </button>
+      <button class="icon-button" type="button" data-action="toggle-theme" aria-label="切換明暗主題">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.2 8.2 0 0 1 8.8 4 8.2 8.2 0 1 0 20 15.2Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+  <aside id="sidebar" class="sidebar" aria-label="章節導覽">
+    <div class="sidebar-head">
+      <strong>章節</strong>
+      <button id="mobile-menu-close" class="icon-button sidebar-close" type="button" aria-label="關閉章節目錄">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="sidebar-summary" class="sidebar-summary" aria-label="星盤摘要"></div>
+    <nav id="chapter-nav" class="chapter-nav" aria-label="報告章節"></nav>
+    <div class="sidebar-tools" aria-label="閱讀設定">
+      <a class="tool-button" data-home-link href="/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 10 8-7 8 7v10h-6v-6h-4v6H4Z"/></svg>
+        回首頁
+      </a>
+      <button class="tool-button" type="button" data-action="open-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        搜尋全文
+      </button>
+      <button id="resume-button" class="tool-button" type="button" hidden>回到上次閱讀</button>
+      <div class="tool-row">
+        <button id="font-decrease" class="tool-button" type="button" aria-label="縮小字級">A−</button>
+        <button id="font-increase" class="tool-button" type="button" aria-label="放大字級">A＋</button>
+      </div>
+      <div class="tool-row">
+        <button id="expand-all" class="tool-button" type="button">全部展開</button>
+        <button id="collapse-all" class="tool-button" type="button">全部收合</button>
+      </div>
+      <button id="print-button" class="tool-button" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>
+        列印／另存 PDF
+      </button>
+    </div>
+  </aside>
+
+  <div class="page-shell">
+    <header class="hero" id="top">
+      <div>
+        <h1 id="hero-title"></h1>
+        <p id="hero-summary" class="hero-summary"></p>
+        <dl id="hero-facts" class="hero-facts"></dl>
+        <div class="hero-actions">
+          <a class="primary-link" href="#overview">開始了解自己
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </a>
+          <button class="tool-button" type="button" data-action="open-search">搜尋關鍵字</button>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="星盤摘要視覺">
+        <svg class="astrolabe" viewBox="0 0 520 520" role="img" aria-label="金牛上升星盤抽象圖">
+          <circle class="orbit orbit-outer" cx="260" cy="260" r="210"/>
+          <circle class="orbit" cx="260" cy="260" r="165"/>
+          <ellipse class="orbit" cx="260" cy="260" rx="215" ry="89" transform="rotate(-16 260 260)"/>
+          <path class="axis" d="M260 50v420M50 260h420M112 112l296 296M408 112 112 408"/>
+          <g transform="translate(365 151)"><circle class="planet-orbit" r="17"/><circle class="planet-core" r="4"/></g>
+          <g transform="translate(174 370)"><circle class="planet-orbit" r="20"/><path class="planet-core" d="M-3-10a11 11 0 1 0 7 19A9 9 0 1 1-3-10Z"/></g>
+          <g transform="translate(147 199)"><circle class="planet-orbit" r="11"/><circle class="planet-core" r="3"/></g>
+          <g transform="translate(394 290)"><circle class="planet-orbit" r="12"/><circle class="planet-core" r="3"/></g>
+          <circle class="orbit" cx="260" cy="260" r="73"/>
+          <text class="seal-sign" x="260" y="253">♉︎</text>
+          <text class="seal-label" x="260" y="291">金牛上升</text>
+        </svg>
+        <div id="current-period" class="current-period" aria-live="polite">
+          <span>此刻的人生節奏</span>
+          <strong>正在載入…</strong>
+          <small></small>
+        </div>
+      </div>
+    </header>
+
+    <main id="report"></main>
+
+    <footer class="site-footer">
+      <strong id="footer-title">星盤完整檔案</strong>
+      <span>占星是自我觀察框架，不取代醫療、心理、法律或財務專業判斷。</span>
+    </footer>
+  </div>
+
+  <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
+    <div class="search-head">
+      <h2 id="search-title">搜尋完整報告</h2>
+      <button id="search-close" class="icon-button" type="button" aria-label="關閉搜尋">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="search-content">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input id="search-input" type="search" autocomplete="off" placeholder="例如：工作、關係、界線、投資">
+      </label>
+      <p id="search-status" class="search-status" aria-live="polite">輸入關鍵字開始搜尋。</p>
+      <ol id="search-results" class="search-results"></ol>
+    </div>
+  </dialog>
+
+  <button id="scroll-top" class="icon-button scroll-top" type="button" aria-label="回到頁首" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+  </button>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><div class="error-state"><h1>需要啟用 JavaScript</h1><p>這份單檔報告以內嵌資料產生版面；請在瀏覽器中啟用 JavaScript。</p></div></noscript>
+
+  <script type="application/json" id="report-data">{"schemaVersion":"1.1.0","report":{"id":"mingjun-1983-06-15-0358","language":"zh-TW","title":"星盤完整檔案","subjectLabel":"命主","referenceDate":"2026-08-21","generatedDate":"2026-08-24"},"hero":{"title":"看懂你的內在運作方式","summary":"這份報告把星盤轉成日常語言，幫助你理解天賦、習慣、關係需求與生活節奏，並找到更適合自己的選擇。","facts":[{"label":"出生","value":"1983.06.15 · 03:58"},{"label":"本命","value":"金牛上升 · Rohini 1"},{"label":"月亮","value":"巨蟹 · Ashlesha 2"},{"label":"目前階段","value":"太陽大運 · 整理定位"}]},"overview":{"title":"一眼看懂自己","coreStatement":"你是深思型的行動實踐者，在穩定中追求真正的改變。","coreDescription":"你給人的第一印象通常沉著、務實、有分寸；實際上腦中運算很快，會持續比較資訊、成本與風險。一旦確認方向，你的推進力、耐力與解決問題能力都很強。","appearance":{"title":"外表與外在氣質","note":"這些是依固定金牛上升與上升星體整理的外在傾向，不等同實際照片；請以你本人與熟悉你的人之觀察為準。","traits":["臉部輪廓通常較穩定，不屬於極端尖削型。","頸部、肩部、下顎、嘴部或聲音容易具有辨識度。","眼神帶有觀察與評估感，不笑時可能顯得比較嚴肅。","平時動作沉著，進入專業、辯論或危機狀態後，節奏會明顯加快。","表情與眼神兼具年輕、靈活感，輪廓與動作則帶有力量感。","體格或面部通常不至於過度乾瘦，也可能隨生活狀態出現體重或食量變化。","隨年齡增加，氣質容易由敏捷、聰明轉為穩重、專業，帶有管理者感。","對衣物、車輛、設備與生活物品，常重視功能、手感、品質、規格與耐用性，而不只追逐流行。"],"summary":"整體印象是外型穩重、眼神警覺；平常沉著，一進入專業狀態便顯得非常快速、直接。","evidence":["金牛上升帶來穩定、重質感與不疾不徐的外在基調","水星與火星位於第一宮，增加表情靈活度、觀察感與動作力量","木星幾乎精確照射上升，使整體氣質不至於過度乾瘦或緊縮"]},"strengths":["能快速看見複雜問題的結構與底層原因","有責任感，遇到混亂時能建立秩序","持續學習，並把知識轉成可用成果","重視品質、長期價值與真正的可信度","面對危機時能排除雜訊並推動決策"],"watchouts":["想得太多，容易延遲真正重要的行動","對自己要求高，也容易接管別人的責任","不容易直接說出疲勞、脆弱或需要","壓力大時說話會變得過於直接","被低估時，可能想用重大成果證明自己"],"spectrums":[{"left":"穩定累積","right":"快速變動","position":"lean-left","note":"你偏好可持續的路線，但遇到值得突破的問題時會果斷改變。"},{"left":"獨立自主","right":"緊密連結","position":"lean-left","note":"你需要自己的判斷與空間，也非常重視少數可信任的深度關係。"},{"left":"深度分析","right":"立即行動","position":"center-left","note":"你通常先理解機制；判斷完成後，執行速度會突然提高。"},{"left":"情感敏銳","right":"清楚界線","position":"center","note":"你很會察覺他人狀態，成熟課題是關心別人時仍保留彼此邊界。"},{"left":"謹慎配置","right":"冒險嘗試","position":"lean-left","note":"你適合以穩定核心承接少量實驗，不適合在壓力下重押。"}]},"chapters":[{"id":"patterns","title":"核心優勢與盲點","intro":"你的力量往往成對出現：同一種能力，在合適的情境中是優勢，過度使用時也會成為壓力來源。","themes":[{"title":"理解之後才真正放心","summary":"你會本能地尋找規則、矛盾、漏洞與維護成本。只知道結論通常不夠，你需要理解它為什麼成立。","strengths":["擅長複雜系統、技術、商業判斷與問題拆解","能把模糊要求整理成規格、流程與可執行方案"],"watchouts":["可能把理解所有細節當成開始行動的前提","容易用自己是否能解決問題來衡量個人價值"],"actions":["先定義這次決策真正需要理解到什麼程度","區分必須親自掌握的核心與可以信任他人的部分"],"evidence":["水星位於金牛第一宮，距上升約 2°52′","木星由第七宮強力照射上升與水星"]},{"title":"高壓時會自然接管","summary":"面對危機、低效率或責任不清時，你很容易成為最快看懂問題並開始處理的人。","strengths":["危機中能快速排除雜訊、推進決策","有競爭力，也能在困難環境中持續完成工作"],"watchouts":["把自己能做誤認為必須自己做","能量容易在高峰與耗竭之間擺盪"],"actions":["接手前先寫下責任人、期限與退出條件","把授權視為能力放大，不是品質妥協"],"evidence":["火星、太陽與羅喉形成高強度近距離結構","擢升土星落第六宮"]},{"title":"你不願被既有角色定義","summary":"你會質疑沒有能力支撐的權威，也會持續尋找更有效率、更自由或更符合自身價值的道路。","strengths":["能跳出舊框架，對新工具與非典型路徑敏感","願意重新定位，而不是被一個角色綁住"],"watchouts":["自信與自我懷疑可能交替出現","被低估時容易把證明自己當成真正目標"],"actions":["重大選擇先回答：這是長期價值，還是只想證明什麼？","用可驗證成果取代與權威反覆正面衝突"],"evidence":["太陽與羅喉緊密合相於第二宮"]},{"title":"責任感會隨年齡轉成權威","summary":"你的成就較像階梯式累積：先因能力承擔責任，再把經驗整理成制度、標準與選擇方向的權力。","strengths":["耐力、制度感、風險意識與長期可信度","知道系統容易在哪裡失敗，也知道如何維護"],"watchouts":["以能夠硬撐證明自己仍有容量","對他人初期效率不足缺乏耐性"],"actions":["替工作、休息與家庭都設定容量上限","把經驗寫成流程，讓成果不再只依賴你本人"],"evidence":["土星為金牛上升的第九、十宮主，在天秤擢升"]}]},{"id":"inner-world","title":"情緒與內在需求","intro":"你並不是感情淡，而是習慣先處理事情，再處理感受。真正的安全感來自可信任的日常、清楚的關係與可以放鬆的私人空間。","themes":[{"title":"你很會讀懂沒有說出口的訊息","summary":"你對語氣、前後不一致與關係中的細微變化很敏感，會先觀察、記錄與推演，不一定當下表態。","strengths":["洞察人際動機，記憶與感受連結深","一旦認定對方是自己人，投入與保護性很強"],"watchouts":["敏銳可能變成過度推演或長期不放下","容易把照顧、責任與控制混在一起"],"actions":["先核對事實，再判斷對方的動機","感到不安時直接提出需要，不靠試探確認關係"],"evidence":["月亮位於巨蟹 Ashlesha 第二足"]},{"title":"你常用行動表達愛","summary":"安排、修理、付款、接送、查資料、改善居所與提供解法，都是你很自然的關心方式。","strengths":["可靠、實際，能讓關係與生活真正運作","重視熟悉感、生活品質與可被信任的陪伴"],"watchouts":["別人可能感受到幫助，卻不一定感受到你的情緒","長期承擔後容易突然覺得只有自己在付出"],"actions":["在提供解法前，先說一句自己的感受","定期確認分工，不靠默默記帳衡量公平"],"evidence":["月亮與金星同在巨蟹第三宮","土星影響月亮與金星"]},{"title":"你需要真正可關機的節奏","summary":"你的外在可以很穩，但腦中常同時維持多條資訊線。休息若仍充滿輸入，只是更換工作內容。","strengths":["學習快，能長時間追蹤複雜問題","在需要集中注意力時有很強的持續力"],"watchouts":["身體先累，大腦仍不願停機","疲勞時耐性、語氣與肌肉張力先改變"],"actions":["建立固定的下班與睡前關機程序","安排無輸入的散步、運動或安靜時間"],"evidence":["第一宮水星與火星，加上太陽高熱結構"]}]},{"id":"relationships","title":"關係、家庭與傳承","intro":"你需要深度信任與家庭歸屬，也需要自主、私人空間與清楚分工。成熟的關係不是誰依賴誰，而是雙方都有能力並願意共同承擔。","themes":[{"title":"家庭既是支持，也是責任來源","summary":"家庭、財務、居所與身份容易彼此連動。你可能逐漸成為處理資源、交通、住居或重大決策的人。","strengths":["願意以實際方式保護家人","能建立穩定、可長期維持的生活結構"],"watchouts":["很難對家人的問題完全置身事外","可能只尊重有能力的權威，與輩分或頭銜產生摩擦"],"actions":["區分關心、協助與代替對方負責","把家庭分工與共同財務說清楚"],"evidence":["第四宮主太陽落第二宮並與羅喉合相","月亮在自己的巨蟹座"]},{"title":"你需要可靠而有自主性的伴侶","summary":"你容易被有能力、有深度、能共同推動事情的人吸引；關係也會直接影響你的身份與人生方向。","strengths":["能與伴侶或合作方共同完成大型目標","重視忠誠、信任、家庭與長期承諾"],"watchouts":["衝突容易從一件事升高到原則、能力與主導權","可能把伴侶的情緒當成待修復的問題"],"actions":["先問對方需要解法、共情，還是陪伴","共同資產、責任與退出安排以書面確認"],"evidence":["第七宮天蠍有逆行木星，第七宮主火星落第一宮","D9 牡羊上升，金星與土星落第八宮"]},{"title":"你適合提供結構，而不是替別人決定人生","summary":"不論面對子女、後進或作品，你很快看見可以改善之處，也願意投入資源讓成果變好。","strengths":["能把經驗整理成方法、工具與可傳承成果","對教育、能力與未來方向有清楚想法"],"watchouts":["把焦慮包裝成規劃與高標準","過早替對方決定方向，減少自主探索"],"actions":["提供安全、資源與試錯邊界","肯定投入與學習，不只肯定最後成果"],"evidence":["第五宮主水星落第一宮並受木星影響","D7 摩羯上升，月亮與木星力量佳"]}]},{"id":"career","title":"工作天賦與適合環境","intro":"你最有價值的地方，不只是完成工作，而是看懂複雜系統、找出真正瓶頸，並把經驗轉成可維護的標準。","themes":[{"title":"從解決問題的人，成為制定標準的人","summary":"你的自然職涯路徑是先靠能力處理難題，再取得決策權，最後建立制度、品牌、顧問價值或自有資產。","strengths":["系統、架構、流程、品質、營運與危機處理","能整合技術、商業、成本、風險與團隊"],"watchouts":["長期停留在責任高、權限低的角色","因為自己做得快，就讓所有成果依賴自己"],"actions":["每季找一件可標準化、授權或產品化的工作","談職位與報酬時，同時談清楚決策權"],"evidence":["第九、十宮主土星擢升於第六宮","D10 牡羊上升"]},{"title":"最適合技術、決策與對外合作的交界","summary":"即使工作高度技術化，你的長期位置仍會走向客戶、合作、談判、管理與對外代表。","strengths":["技術主管、架構、產品技術、顧問與複雜專案","B2B、企業整合、平台、長期高信任客戶"],"watchouts":["只做封閉後台，能力無法轉成影響力與收入","同時展開太多產品、工具或方向"],"actions":["讓每項專業成果都能被說明、定價與重複交付","選擇少量高價值方向，建立清楚淘汰規則"],"evidence":["D10 第七宮聚集月亮、火星與木星","第十一宮主木星落第七宮"]},{"title":"不適合只要求服從的工作環境","summary":"你需要學習曲線、自主空間與客觀標準。權責模糊、規則反覆或能力不足卻只能靠頭銜指揮的環境，會快速消耗你。","strengths":["能在困難、缺陷與重整中建立不可替代性"],"watchouts":["與低效權威正面衝突","為了維持品質而二十四小時待命"],"actions":["先用資料與可驗證成果建立改變空間","若環境無法改善，設定有期限的退出計畫"],"evidence":["擢升土星第六宮，太陽與羅喉合相"]}]},{"id":"money","title":"金錢模式與決策提醒","intro":"你真正適合的財富路徑，是把專業能力轉成所有權與持續收入，再用紀律保住成果；不是靠單次押注證明判斷。","themes":[{"title":"能力本身就是最重要的資產","summary":"知識、技術、判斷、產品、程式碼、方法論與客戶關係，比頻繁預測價格更能提高你的長期財富上限。","strengths":["高價值專業收入","自有產品、智慧財產、訂閱、授權與可重複服務"],"watchouts":["把大量注意力消耗在每日行情","只看證券帳戶，忽略自己已建立的現金流資產"],"actions":["固定盤點可被重複出售或授權的成果","讓主要收入、自有資產與長期投資彼此支援"],"evidence":["第二、第五宮主水星落第一宮並受木星照射"]},{"title":"合作能放大收入，也需要清楚邊界","summary":"客戶、合作、顧問、B2B 與長期合約有助於提高收入；共同財務、股權與責任則不能只靠口頭信任。","strengths":["高信任客戶、專業聲譽與公開市場","標準化、定價、授權、委派與產品化"],"watchouts":["家庭、公司與投資資金混用","沒有退出條款或個人保證上限的合作"],"actions":["把出資、分潤、智慧財產、決策權與退出方式白紙黑字","將家庭安全層與事業風險資金分開"],"evidence":["第十一宮主木星落第七宮","計都位於第八宮"]},{"title":"分辨生產性資產與身份型消費","summary":"你願意為品質、居所、設備、車輛與生活便利投入。真正要問的是，它是否提高產能、現金流或長期使用價值。","strengths":["能選擇耐用、高使用率、真正改善生活的資產"],"watchouts":["收入提高後，生活成本與代表性消費同步上升","被高成長故事或不能錯過的感覺推動"],"actions":["大額支出寫下預期使用年限與實際回報","重大投資設定 48～72 小時冷卻期與反方檢查"],"evidence":["第四宮主太陽落第二宮並與羅喉合相","D2 多數星體集中於獅子"]}]},{"id":"wellbeing","title":"身心與生活節奏","intro":"這裡談的是生活觀察，不是醫療診斷。你的重點不是追求極端方案，而是在還沒有耗竭之前，固定安排恢復。","themes":[{"title":"大腦常比身體更晚下班","summary":"壓力提高時，你可能仍能工作，卻先出現睡前持續分析、耐性下降、注意力分散或突然耗竭。","strengths":["高度專注與長時間處理複雜任務的能力"],"watchouts":["把仍能運作當成沒有疲勞","同時維持太多任務與資訊輸入"],"actions":["固定睡眠與關機程序","每週保留沒有工作輸入的恢復時段"],"evidence":["第一宮水星、火星與高熱太陽結構"]},{"title":"壓力可能先出現在頸肩與下顎","summary":"久坐、集中注意力與持續用腦時，可以特別觀察頸肩、下顎、喉部、口腔與上半身活動度。","strengths":["只要形成習慣，你很能長期維持訓練與保養"],"watchouts":["咬緊、磨牙、姿勢僵硬或延後檢查"],"actions":["規律阻力訓練、有氧與活動度","安排一般健康與牙科檢查；有症狀時尋求專業評估"],"evidence":["金牛上升、第一宮火星與第六宮土星"]},{"title":"舒適有時會成為壓力補償","summary":"食物、居家、購物、設備或交通工具可能是你的恢復來源，也可能在壓力大時變成無意識補償。","strengths":["對環境品質、感官與生活細節有敏銳度"],"watchouts":["壓力與生活成本一起升高","用消費代替真正的休息與情緒表達"],"actions":["購買前先辨認自己需要的是工具、舒適還是情緒安撫","用睡眠、運動、陪伴與安靜時間建立多元恢復方式"],"evidence":["月亮與金星同在巨蟹"]}]}],"timing":{"title":"你正走到哪裡","intro":"這是一段理解節奏與方向的地圖，不是對結果的保證。請把它用來安排注意力、檢查選擇，而不是取代現實資料。","horizons":[{"id":"now","label":"此刻","range":"2026.08—2026.11","theme":"整理方向與界線","opportunity":"盤點專案、責任、現金流與隱藏成本","caution":"避免在疲勞、焦慮或權威衝突下做不可逆決定","action":"先完成一項真正重要的清理，再決定下一步"},{"id":"next-year","label":"接下來一年","range":"2026.11—2027.11","theme":"把能力轉成可持續成果","opportunity":"產品、品牌、定價、合作與生活環境改善","caution":"留意工作量、固定成本與為了形象而支出","action":"用小型試點驗證，再依里程碑逐步擴張"},{"id":"next-decade","label":"未來十年","range":"2027.11—2037.11","theme":"建立自己的通路與生活結構","opportunity":"內容、產品、客戶、家庭與可掌控的長期收入","caution":"避免情緒性擴張、過高固定成本與共同財務模糊","action":"讓成果在你不必親自處理一切時仍能運作"}],"reflectionPoints":[{"range":"1994 前後","title":"熟悉環境的轉換","prompt":"那段時間是否出現學校、生活圈、家庭或興趣方向的變化？"},{"range":"2001—2002","title":"成年身份的展開","prompt":"你是否離開原有環境，開始工作、升學、關係或更自主的生活？"},{"range":"2006—2007","title":"能力開始產生價值","prompt":"是否出現重要工作、導師、資格、合作或收入成長？"},{"range":"2011—2013","title":"成年結構的建立","prompt":"工作、關係、家庭、房產或長期責任是否明顯加重？"},{"range":"2017—2020","title":"技術與方向重整","prompt":"是否開始新產品、平台、專案，或重新安排工作與生活？"},{"range":"2020—2022","title":"舊週期收尾","prompt":"是否離開原有角色、關係或舒適圈，轉向更強的自主與主導？"},{"range":"2023—2025","title":"擴張後的承擔","prompt":"新機會增加後，是否也出現團隊、健康、家庭與時間壓力？"}],"majorPeriods":[{"label":"水星","start":"1983-06-15","end":"1994-11-03","theme":"學習、技能與身份建立"},{"label":"計都","start":"1994-11-03","end":"2001-11-02","theme":"抽離、探索與內在轉向"},{"label":"金星","start":"2001-11-02","end":"2021-11-02","theme":"關係、生活、事業與資產擴展"},{"label":"太陽","start":"2021-11-02","end":"2027-11-03","theme":"身份、領導、品牌與家庭定位"},{"label":"月亮","start":"2027-11-03","end":"2037-11-02","theme":"家庭、內容、通路與生活結構"},{"label":"火星","start":"2037-11-02","end":"2044-11-02","theme":"行動、競爭、資產與主導權"},{"label":"羅喉","start":"2044-11-02","end":"2062-11-02","theme":"非典型擴張、技術與身份重塑"}],"detailedPeriods":[{"label":"太陽／計都／羅喉","start":"2026-08-20","end":"2026-09-08","guidance":"研究、清理與建立替代方案；不在焦慮下重押或裸辭。"},{"label":"太陽／計都／木星","start":"2026-09-08","end":"2026-09-25","guidance":"尋求專業意見、提案、學習與小規模試點。"},{"label":"太陽／計都／土星","start":"2026-09-25","end":"2026-10-15","guidance":"成本、責任、合約、流程與現金流整理。"},{"label":"太陽／計都／水星","start":"2026-10-15","end":"2026-11-03","guidance":"適合定價、談判、帳務整理與產品化。"},{"label":"太陽／金星","start":"2026-11-03","end":"2027-11-03","guidance":"產品、品牌、合作、家庭與生活品質的建設期。"},{"label":"月亮／月亮","start":"2027-11-03","end":"2028-09-02","guidance":"打底現金流、內容通路與生活結構。"},{"label":"月亮／火星","start":"2028-09-02","end":"2029-04-03","guidance":"積極推進產品與銷售，資金安排維持保守。"},{"label":"月亮／羅喉","start":"2029-04-03","end":"2030-10-03","guidance":"高變動期；以多個小實驗取代單一重押。"},{"label":"月亮／木星","start":"2030-10-03","end":"2032-02-02","guidance":"合作、規模化與管理制度。"},{"label":"月亮／土星","start":"2032-02-02","end":"2033-09-02","guidance":"整併、治理、降低槓桿與保住成果。"},{"label":"月亮／水星","start":"2033-09-02","end":"2035-02-02","guidance":"專業變現、產品化與長期資產累積。"},{"label":"月亮／計都","start":"2035-02-02","end":"2035-09-03","guidance":"退出、重整與降低集中度。"},{"label":"月亮／金星","start":"2035-09-03","end":"2037-05-04","guidance":"品牌、家庭資產與穩定收入。"},{"label":"月亮／太陽","start":"2037-05-04","end":"2037-11-02","guidance":"整理成果、權責與下一階段方向。"}]},"chart":{"title":"你的星盤地圖","intro":"星盤圖呈現行星落在哪些人生領域。先看旁邊的白話重點；需要核對時，再展開精確度數與分盤資料。","interpretations":[{"title":"你如何展現自己","text":"金牛上升帶來穩定與品質感；水星、火星在第一宮，讓你的思考與行動成為最醒目的個人特色。"},{"title":"情緒與安全感","text":"月亮、金星在巨蟹，安全感來自可信任的日常、熟悉關係、居所與具體照顧。"},{"title":"關係與合作","text":"木星位於第七宮，重要關係能放大視野、資源與成果，也需要正式處理權責與共同財務。"},{"title":"工作與方向","text":"擢升土星位於第六宮，你會在解決困難、建立制度與提高維護性時累積長期地位。"}],"maps":[{"id":"d1","label":"D1 本命盤","friendlyLabel":"你在日常世界中的運作方式","ascendant":{"sign":"金牛","degree":"11°20′","nakshatra":"Rohini 1"},"houses":[{"house":1,"sign":"金牛","bodies":["水星","火星"]},{"house":2,"sign":"雙子","bodies":["太陽","羅喉"]},{"house":3,"sign":"巨蟹","bodies":["月亮","金星"]},{"house":4,"sign":"獅子","bodies":[]},{"house":5,"sign":"處女","bodies":[]},{"house":6,"sign":"天秤","bodies":["土星 R"]},{"house":7,"sign":"天蠍","bodies":["木星 R"]},{"house":8,"sign":"射手","bodies":["計都"]},{"house":9,"sign":"摩羯","bodies":[]},{"house":10,"sign":"水瓶","bodies":[]},{"house":11,"sign":"雙魚","bodies":[]},{"house":12,"sign":"牡羊","bodies":[]}]},{"id":"d9","label":"D9 關係中的你","friendlyLabel":"承諾、親密與成熟後的內在力量","ascendant":{"sign":"牡羊","degree":"","nakshatra":""},"houses":[{"house":1,"sign":"牡羊","bodies":["計都"]},{"house":2,"sign":"金牛","bodies":[]},{"house":3,"sign":"雙子","bodies":[]},{"house":4,"sign":"巨蟹","bodies":[]},{"house":5,"sign":"獅子","bodies":[]},{"house":6,"sign":"處女","bodies":["火星"]},{"house":7,"sign":"天秤","bodies":["太陽","木星","羅喉"]},{"house":8,"sign":"天蠍","bodies":["金星","土星"]},{"house":9,"sign":"射手","bodies":[]},{"house":10,"sign":"摩羯","bodies":["月亮"]},{"house":11,"sign":"水瓶","bodies":[]},{"house":12,"sign":"雙魚","bodies":["水星"]}]},{"id":"d10","label":"D10 工作中的你","friendlyLabel":"事業、權責與社會角色","ascendant":{"sign":"牡羊","degree":"","nakshatra":""},"houses":[{"house":1,"sign":"牡羊","bodies":[]},{"house":2,"sign":"金牛","bodies":[]},{"house":3,"sign":"雙子","bodies":["太陽","羅喉"]},{"house":4,"sign":"巨蟹","bodies":[]},{"house":5,"sign":"獅子","bodies":["金星"]},{"house":6,"sign":"處女","bodies":[]},{"house":7,"sign":"天秤","bodies":["月亮","火星","木星"]},{"house":8,"sign":"天蠍","bodies":["土星"]},{"house":9,"sign":"射手","bodies":["計都"]},{"house":10,"sign":"摩羯","bodies":[]},{"house":11,"sign":"水瓶","bodies":[]},{"house":12,"sign":"雙魚","bodies":["水星"]}]}],"planets":[{"body":"上升","position":"金牛 11°20′","nakshatra":"Rohini 1","house":"第1宮"},{"body":"太陽","position":"雙子 1°01′","nakshatra":"Mrigashira 3","house":"第2宮"},{"body":"月亮","position":"巨蟹 21°04′","nakshatra":"Ashlesha 2","house":"第3宮"},{"body":"水星","position":"金牛 8°28′","nakshatra":"Krittika 4","house":"第1宮"},{"body":"金星","position":"巨蟹 16°22′","nakshatra":"Pushya 4","house":"第3宮"},{"body":"火星","position":"金牛 27°59′","nakshatra":"Mrigashira 2","house":"第1宮"},{"body":"木星逆行","position":"天蠍 11°41′","nakshatra":"Anuradha 3","house":"第7宮"},{"body":"土星逆行","position":"天秤 5°46′","nakshatra":"Chitra 4","house":"第6宮"},{"body":"羅喉","position":"雙子 2°57′","nakshatra":"Mrigashira 3","house":"第2宮"},{"body":"計都","position":"射手 2°57′","nakshatra":"Mula 1","house":"第8宮"}]},"about":{"title":"關於這份報告","intro":"如果你只想了解自己，可以停在前面的生活指引。這一章保留出生資料、計算方式與可信度界線，供需要核對的人查看。","birthData":[{"label":"出生日期","value":"1983 年 6 月 15 日"},{"label":"出生時間","value":"03:58，UTC+8"},{"label":"出生地","value":"台灣高雄市苓雅區"},{"label":"時間基準","value":"03:58 作為正式定盤；1983 年台灣沒有夏令時間"}],"method":["Raman Ayanāṃśa 與恆星黃道","Parāśari 整宮制與行星相位","平均 Rahu／Ketu","Vimshottari 大運","D1、D2、D7、D9、D10、D12 分盤交叉參考"],"confidence":[{"level":"較穩定","scope":"D1 上升、行星星座、整宮宮位、月宿與主大運"},{"level":"需保留彈性","scope":"D9、D7、D12 的關係、子女與原生脈絡"},{"level":"較敏感","scope":"D10 細節、細運日期、具體事件、外貌與健康推論"}],"technicalNote":"03:58 使 D1 金牛上升與 D9 牡羊上升相對穩定。D10 在當地約 04:00:32 附近跨界；若時間只是約略口述，事業分盤細節應降低確定性。","disclaimer":"占星是傳統象徵與自我觀察框架，不是經科學驗證的人格量測、健康診斷或事件預測。本報告不構成醫療、心理、法律、稅務、保險或投資建議；重要決策仍應依現實資料與合格專業意見。","sources":[{"label":"Swiss Ephemeris 與 Raman Ayanāṃśa","url":"https://www.astro.com/swisseph/swisseph.htm?nhor=10"},{"label":"NASA：1983 年 6 月 11 日日全食","url":"https://eclipse.gsfc.nasa.gov/SEgoogle/SEgoogle1951/SE1983Jun11Tgoogle.html"},{"label":"Nature：A double-blind test of astrology","url":"https://www.nature.com/articles/318419a0"},{"label":"Investor.gov：資產配置","url":"https://www.investor.gov/introduction-investing/getting-started/asset-allocation"},{"label":"臺灣證券交易所：ETF 基礎與風險","url":"https://www.twse.com.tw/zh/page/ETF/intro.html"}]}}</script>
+  <script>
+    (() => {
+      "use strict";
+
+      const ICONS = Object.freeze({
+        copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v11H8zM5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg>',
+        chevron: '<svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+        strength: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 5.1L20 10l-4.2 3.8L17 20l-5-3-5 3 1.2-6.2L4 10l5.8-1.9Z"/></svg>',
+        watch: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 20h18L12 3Z"/><path d="M12 9v4M12 17h.01"/></svg>',
+        action: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M9 5h10v10"/></svg>',
+        topic: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7"/></svg>',
+      });
+
+      const STORAGE_KEYS = Object.freeze({
+        theme: "bvr-report-theme-v1",
+        fontScale: "bvr-report-font-v1",
+        lastSection: "bvr-report-last-section-v1",
+        collapsed: "bvr-report-collapsed-v1",
+        reportPrefix: "bvr-report-data-v1:",
+        reportPagePrefix: "bvr-report-page-v1:",
+      });
+      const FONT_SCALES = Object.freeze([0.9, 1, 1.1, 1.2]);
+      const REPORT_STORAGE_VERSION = 1;
+      const REPORT_STORAGE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+      const query = (selector, parent = document) => parent.querySelector(selector);
+      const queryAll = (selector, parent = document) => Array.from(parent.querySelectorAll(selector));
+
+      const memoryStorage = new Map();
+      const storage = {
+        get(key) {
+          try { return window.localStorage.getItem(key); }
+          catch (_) { return memoryStorage.get(key) || null; }
+        },
+        set(key, value) {
+          const normalized = String(value);
+          try {
+            window.localStorage.setItem(key, normalized);
+            if (window.localStorage.getItem(key) === normalized) return true;
+          } catch (_) {
+            // Fall through to a same-page fallback when persistent storage is unavailable.
+          }
+          memoryStorage.set(key, normalized);
+          return false;
+        },
+        remove(key) {
+          try { window.localStorage.removeItem(key); }
+          catch (_) { /* The in-memory fallback is still removable. */ }
+          memoryStorage.delete(key);
+        },
+      };
+
+      const state = {
+        data: null,
+        reportPersisted: false,
+        toastTimer: 0,
+        fontScale: 1,
+        lastFocused: null,
+        scrollTicking: false,
+        printCollapsed: [],
+        printDetails: [],
+      };
+
+      function element(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function iconButton(action, label, icon) {
+        const button = element("button", "icon-button");
+        button.type = "button";
+        button.dataset.action = action;
+        button.setAttribute("aria-label", label);
+        button.innerHTML = ICONS[icon];
+        return button;
+      }
+
+      function validateData(data) {
+        const required = ["report", "hero", "overview", "chapters", "timing", "chart", "about"];
+        if (data?.schemaVersion !== "1.1.0" || required.some((key) => !data[key])) {
+          throw new Error("報告 JSON 不符合 1.1.0 模板契約");
+        }
+        if (!data.report.id || typeof data.report.id !== "string") {
+          throw new Error("報告 JSON 缺少 report.id");
+        }
+        return data;
+      }
+
+      function reportPageStorageKey() {
+        return `${STORAGE_KEYS.reportPagePrefix}${window.location.pathname}${window.location.search}`;
+      }
+
+      function reportDataStorageKey(reportId) {
+        return `${STORAGE_KEYS.reportPrefix}${reportId}`;
+      }
+
+      function persistReport(data) {
+        const reportKey = reportDataStorageKey(data.report.id);
+        const savedAt = Date.now();
+        const storedReport = {
+          version: REPORT_STORAGE_VERSION,
+          savedAt,
+          expiresAt: savedAt + REPORT_STORAGE_TTL_MS,
+          data,
+        };
+        const saved = storage.set(reportKey, JSON.stringify(storedReport));
+        const mapped = storage.set(reportPageStorageKey(), data.report.id);
+        return saved && mapped;
+      }
+
+      function readPersistedReport() {
+        const pageKey = reportPageStorageKey();
+        const reportId = storage.get(pageKey);
+        if (!reportId) return null;
+        const reportKey = reportDataStorageKey(reportId);
+        const raw = storage.get(reportKey);
+        if (!raw) {
+          storage.remove(pageKey);
+          return null;
+        }
+        try {
+          const storedReport = JSON.parse(raw);
+          if (
+            storedReport?.version !== REPORT_STORAGE_VERSION
+            || !Number.isFinite(storedReport.expiresAt)
+            || storedReport.expiresAt <= Date.now()
+          ) {
+            throw new Error("保存的報告已過期或格式不符");
+          }
+          return validateData(storedReport.data);
+        } catch (_) {
+          storage.remove(reportKey);
+          storage.remove(pageKey);
+          return null;
+        }
+      }
+
+      function parseData() {
+        const source = query("#report-data");
+        let embeddedError = new Error("找不到 report-data");
+        if (source) {
+          try {
+            const data = validateData(JSON.parse(source.textContent));
+            state.reportPersisted = persistReport(data);
+            return data;
+          } catch (error) {
+            embeddedError = error instanceof Error ? error : new Error(String(error));
+          }
+        }
+        const persisted = readPersistedReport();
+        if (persisted) {
+          state.reportPersisted = true;
+          return persisted;
+        }
+        throw embeddedError;
+      }
+
+      function sectionShell(id, title, number, intro) {
+        const section = element("section", "report-section");
+        section.id = id;
+        section.dataset.title = title;
+
+        const heading = element("header", "section-heading");
+        heading.append(element("span", "section-number", String(number).padStart(2, "0")));
+        heading.append(element("h2", "", title));
+
+        const actions = element("div", "section-actions");
+        actions.append(iconButton("copy-section", `複製「${title}」章節連結`, "copy"));
+        const collapse = iconButton("collapse-section", `收合「${title}」章節`, "chevron");
+        collapse.setAttribute("aria-expanded", "true");
+        collapse.setAttribute("aria-controls", `${id}-body`);
+        actions.append(collapse);
+        heading.append(actions);
+        section.append(heading);
+
+        if (intro) section.append(element("p", "section-intro", intro));
+        const body = element("div", "section-body");
+        body.id = `${id}-body`;
+        section.append(body);
+        return { section, body };
+      }
+
+      function appendBulletList(parent, items) {
+        const list = element("ul");
+        for (const item of items || []) list.append(element("li", "", item));
+        parent.append(list);
+        return list;
+      }
+
+      function renderHero(data) {
+        query("#brand-title").textContent = data.report.title;
+        query("#footer-title").textContent = data.report.title;
+        query("#hero-title").textContent = data.hero.title;
+        query("#hero-summary").textContent = data.hero.summary;
+        const facts = query("#hero-facts");
+        const summary = query("#sidebar-summary");
+        for (const fact of data.hero.facts) {
+          const row = element("div");
+          row.append(element("dt", "", fact.label), element("dd", "", fact.value));
+          facts.append(row);
+        }
+        for (const fact of data.hero.facts.slice(1, 4)) {
+          const row = element("div");
+          row.append(element("span", "", fact.label), element("strong", "", fact.value));
+          summary.append(row);
+        }
+      }
+
+      function renderReflection(points) {
+        const reflection = element("div", "reflection-block");
+        reflection.append(
+          element("h3", "", "先看看過去的軌跡，是否吻合你的經驗"),
+          element("p", "", "以下是幾個可能影響你生活節奏的階段。吻合與不吻合都很有價值，請以自己的記憶為準。"),
+        );
+        const rail = element("div", "reflection-rail");
+        for (const point of points) {
+          const item = element("article", "reflection-point");
+          item.append(element("time", "", point.range), element("strong", "", point.title), element("p", "", point.prompt));
+          rail.append(item);
+        }
+        reflection.append(rail);
+        return reflection;
+      }
+
+      function renderAppearance(data) {
+        const card = element("article", "appearance-card");
+        const header = element("header");
+        header.append(element("h3", "", data.title), element("p", "", data.note));
+        card.append(header);
+        const traits = element("ul", "appearance-traits");
+        data.traits.forEach((trait) => traits.append(element("li", "", trait)));
+        card.append(traits, element("p", "appearance-summary", data.summary));
+        const evidence = element("details", "evidence-details");
+        evidence.append(element("summary", "", "查看星盤依據"));
+        evidence.append(element("p", "", data.evidence.join("；")));
+        card.append(evidence);
+        return card;
+      }
+
+      function renderOverview(data, reflectionPoints, number) {
+        const { section, body } = sectionShell("overview", data.title, number);
+        const grid = element("div", "portrait-grid");
+        const core = element("div", "portrait-core");
+        const symbol = element("span", "portrait-symbol");
+        symbol.innerHTML = ICONS.strength;
+        const copy = element("div");
+        copy.append(element("h3", "", data.coreStatement), element("p", "", data.coreDescription));
+        core.append(symbol, copy);
+
+        const paired = element("div", "paired-lists");
+        const strengths = element("div", "paired-list");
+        strengths.append(element("h3", "", "你的優勢"));
+        appendBulletList(strengths, data.strengths);
+        const watchouts = element("div", "paired-list");
+        watchouts.append(element("h3", "", "留意重點"));
+        appendBulletList(watchouts, data.watchouts);
+        paired.append(strengths, watchouts);
+        grid.append(core, paired);
+        body.append(grid);
+
+        body.append(renderReflection(reflectionPoints));
+        body.append(renderAppearance(data.appearance));
+
+        const spectrum = element("div", "spectrum-block");
+        const spectrumHeading = element("div", "spectrum-heading");
+        spectrumHeading.append(
+          element("h3", "", "你的內在運作光譜"),
+          element("p", "", "這些位置代表傾向，不是能力分數；情境不同時，你可能在光譜上移動。"),
+        );
+        spectrum.append(spectrumHeading);
+        const list = element("div", "spectrum-list");
+        for (const item of data.spectrums) {
+          const row = element("div", "spectrum-item");
+          row.dataset.position = item.position;
+          const labels = element("div", "spectrum-labels");
+          labels.append(element("span", "", item.left), element("span", "", item.right));
+          row.append(labels, element("div", "spectrum-track"), element("p", "", item.note));
+          list.append(row);
+        }
+        spectrum.append(list);
+        body.append(spectrum);
+        return section;
+      }
+
+      function guidanceColumn(title, items, icon) {
+        const column = element("div", "guidance-column");
+        const heading = element("h4");
+        heading.innerHTML = ICONS[icon];
+        heading.append(document.createTextNode(title));
+        column.append(heading);
+        appendBulletList(column, items);
+        return column;
+      }
+
+      function renderGuidanceChapter(chapter, number) {
+        const { section, body } = sectionShell(chapter.id, chapter.title, number, chapter.intro);
+        const list = element("div", "theme-list");
+        for (const theme of chapter.themes) {
+          const article = element("article", "theme-item");
+          const copy = element("div", "theme-copy");
+          copy.append(element("h3", "", theme.title), element("p", "", theme.summary));
+          article.append(copy);
+
+          const guidance = element("div", "guidance-grid");
+          guidance.append(
+            guidanceColumn("優點", theme.strengths, "strength"),
+            guidanceColumn("特別注意", theme.watchouts, "watch"),
+            guidanceColumn("可以怎麼做", theme.actions, "action"),
+          );
+          article.append(guidance);
+
+          const evidence = element("details", "evidence-details");
+          evidence.append(element("summary", "", "查看星盤依據"));
+          evidence.append(element("p", "", (theme.evidence || []).join("；")));
+          article.append(evidence);
+          list.append(article);
+        }
+        body.append(list);
+        return section;
+      }
+
+      function table(headers, rows) {
+        const wrap = element("div", "table-wrap");
+        const tableNode = element("table");
+        const head = element("thead");
+        const headRow = element("tr");
+        headers.forEach((header) => headRow.append(element("th", "", header)));
+        head.append(headRow);
+        const body = element("tbody");
+        rows.forEach((row) => {
+          const tr = element("tr");
+          row.forEach((cell) => tr.append(element("td", "", cell)));
+          body.append(tr);
+        });
+        tableNode.append(head, body);
+        wrap.append(tableNode);
+        return wrap;
+      }
+
+      function renderTiming(data, number) {
+        const { section, body } = sectionShell("timing", data.title, number, data.intro);
+        const track = element("div", "timeline-track");
+        for (const horizon of data.horizons) {
+          const node = element("article", "horizon-node");
+          const head = element("div", "horizon-head");
+          const label = element("div");
+          label.append(element("strong", "", horizon.label), element("small", "", horizon.range));
+          head.append(element("span", "horizon-dot"), label);
+          node.append(head);
+          const rows = element("div", "horizon-rows");
+          [
+            ["主題", horizon.theme],
+            ["機會", horizon.opportunity],
+            ["提醒", horizon.caution],
+            ["建議行動", horizon.action],
+          ].forEach(([labelText, text]) => {
+            const row = element("div", "horizon-row");
+            row.append(element("span", "", labelText), element("p", "", text));
+            rows.append(row);
+          });
+          node.append(rows);
+          track.append(node);
+        }
+        body.append(track);
+
+        const details = element("details", "raw-details");
+        details.append(element("summary", "", "查看完整日期與週期資料"));
+        const content = element("div", "details-content");
+        content.append(element("h3", "", "主大運"));
+        content.append(table(
+          ["週期", "開始", "結束", "生活主題"],
+          data.majorPeriods.map((period) => [period.label, period.start, period.end, period.theme]),
+        ));
+        content.append(element("h3", "", "近期與後續細節"));
+        content.append(table(
+          ["週期", "開始", "結束", "使用方式"],
+          data.detailedPeriods.map((period) => [period.label, period.start, period.end, period.guidance]),
+        ));
+        details.append(content);
+        body.append(details);
+        return section;
+      }
+
+      function chartLines() {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("class", "vedic-chart-lines");
+        svg.setAttribute("viewBox", "0 0 600 600");
+        svg.setAttribute("aria-hidden", "true");
+        svg.innerHTML = '<rect x="1" y="1" width="598" height="598"/><path d="M0 0 600 600M600 0 0 600M0 300 300 0 600 300 300 600Z"/>';
+        return svg;
+      }
+
+      function createChartMap(map, compact = false) {
+        const chart = element("div", `vedic-chart${compact ? " is-compact" : ""}`);
+        chart.dataset.mapId = map.id;
+        chart.append(chartLines());
+        for (const house of map.houses) {
+          const button = element("button", `house-button house-${house.house}`);
+          button.type = "button";
+          button.dataset.house = String(house.house);
+          button.setAttribute("aria-label", `第 ${house.house} 宮，${house.sign}${house.bodies.length ? `，${house.bodies.join("、")}` : "，無星體"}`);
+          button.append(
+            element("span", "house-number", String(house.house)),
+            element("strong", "", house.sign),
+            element("small", "", house.bodies.join(" · ") || "—"),
+          );
+          chart.append(button);
+        }
+        return chart;
+      }
+
+      function renderChart(data, number) {
+        const { section, body } = sectionShell("chart-map", data.title, number, data.intro);
+        const mainMap = data.maps.find((map) => map.id === "d1") || data.maps[0];
+        const mainGrid = element("div", "chart-main-grid");
+        const chartColumn = element("div");
+        const chartNode = createChartMap(mainMap);
+        const readout = element("div", "house-readout");
+        readout.append(
+          element("strong", "", mainMap.label),
+          document.createTextNode(` · ${mainMap.friendlyLabel} · 點選宮位查看配置`),
+        );
+        chartColumn.append(chartNode, readout);
+
+        const side = element("div", "chart-side");
+        data.interpretations.forEach((item) => {
+          const callout = element("article", "chart-callout");
+          const topic = element("span", "topic-icon");
+          topic.innerHTML = ICONS.topic;
+          const copy = element("div");
+          copy.append(element("h3", "", item.title), element("p", "", item.text));
+          callout.append(topic, copy);
+          side.append(callout);
+        });
+        mainGrid.append(chartColumn, side);
+        body.append(mainGrid);
+
+        chartNode.addEventListener("click", (event) => {
+          const button = event.target.closest(".house-button");
+          if (!button) return;
+          queryAll(".house-button", chartNode).forEach((item) => item.classList.toggle("is-selected", item === button));
+          const house = mainMap.houses.find((item) => String(item.house) === button.dataset.house);
+          readout.textContent = `第 ${house.house} 宮 · ${house.sign} · ${house.bodies.length ? house.bodies.join("、") : "此宮無星體"}`;
+        });
+
+        const miniGrid = element("div", "mini-chart-grid");
+        data.maps.filter((map) => map.id !== mainMap.id).forEach((map) => {
+          const item = element("article", "mini-chart");
+          item.append(createChartMap(map, true));
+          const copy = element("div", "mini-chart-copy");
+          copy.append(element("h3", "", map.label), element("p", "", map.friendlyLabel));
+          item.append(copy);
+          miniGrid.append(item);
+        });
+        body.append(miniGrid);
+
+        const details = element("details", "raw-details");
+        details.append(element("summary", "", "查看精確度數與完整分盤資料"));
+        const content = element("div", "details-content");
+        content.append(element("h3", "", "D1 精確位置"));
+        content.append(table(
+          ["星體／點", "Raman 恆星位置", "月宿／足", "整宮位置"],
+          data.planets.map((planet) => [planet.body, planet.position, planet.nakshatra, planet.house]),
+        ));
+        for (const map of data.maps) {
+          content.append(element("h3", "", `${map.label} · ${map.friendlyLabel}`));
+          content.append(table(
+            ["宮位", "星座", "星體"],
+            map.houses.map((house) => [`第${house.house}宮`, house.sign, house.bodies.join("、") || "—"]),
+          ));
+        }
+        details.append(content);
+        body.append(details);
+        return section;
+      }
+
+      function archiveDetails(title, contentBuilder, wide = false) {
+        const details = element("details", `archive-details${wide ? " wide" : ""}`);
+        details.append(element("summary", "", title));
+        const content = element("div", "details-content");
+        contentBuilder(content);
+        details.append(content);
+        return details;
+      }
+
+      function renderAbout(data, number) {
+        const { section, body } = sectionShell("about", data.title, number, data.intro);
+        body.append(element("p", "about-note", data.disclaimer));
+        const grid = element("div", "about-grid");
+        grid.append(archiveDetails("出生資料與時間基準", (content) => {
+          content.append(table(["項目", "資料"], data.birthData.map((item) => [item.label, item.value])));
+          content.append(element("p", "", data.technicalNote));
+        }));
+        grid.append(archiveDetails("這份報告如何形成", (content) => {
+          const list = element("ul", "details-list");
+          data.method.forEach((item) => list.append(element("li", "", item)));
+          content.append(list);
+        }));
+        grid.append(archiveDetails("哪些內容需要保留彈性", (content) => {
+          content.append(table(["理解方式", "適用內容"], data.confidence.map((item) => [item.level, item.scope])));
+        }));
+        grid.append(archiveDetails("參考來源", (content) => {
+          const list = element("ul", "details-list");
+          data.sources.forEach((source) => {
+            const item = element("li");
+            const link = element("a", "", source.label);
+            link.href = source.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            item.append(link);
+            list.append(item);
+          });
+          content.append(list);
+        }));
+        body.append(grid);
+        return section;
+      }
+
+      function renderReport(data) {
+        renderHero(data);
+        const report = query("#report");
+        let number = 1;
+        report.append(renderOverview(data.overview, data.timing.reflectionPoints, number++));
+        data.chapters.forEach((chapter) => report.append(renderGuidanceChapter(chapter, number++)));
+        report.append(renderTiming(data.timing, number++));
+        report.append(renderChart(data.chart, number++));
+        report.append(renderAbout(data.about, number++));
+      }
+
+      function renderNavigation() {
+        const sections = queryAll(".report-section");
+        const groups = [
+          { title: "自我理解", ids: ["overview", "patterns", "inner-world", "relationships"] },
+          { title: "生活選擇", ids: ["career", "money", "wellbeing", "timing"] },
+          { title: "深入閱讀", ids: ["chart-map", "about"] },
+        ];
+        const byId = new Map(sections.map((section, index) => [section.id, { section, index }]));
+        const nav = query("#chapter-nav");
+        groups.forEach((group) => {
+          const wrapper = element("div", "nav-group");
+          wrapper.append(element("p", "nav-group-title", group.title));
+          const list = element("ol", "chapter-list");
+          group.ids.forEach((id) => {
+            const entry = byId.get(id);
+            if (!entry) return;
+            const item = element("li");
+            const link = element("a");
+            link.href = `#${id}`;
+            link.dataset.section = id;
+            link.append(
+              element("span", "", String(entry.index + 1).padStart(2, "0")),
+              element("span", "", entry.section.dataset.title),
+            );
+            item.append(link);
+            list.append(item);
+          });
+          wrapper.append(list);
+          nav.append(wrapper);
+        });
+      }
+
+      function isoToday(date = new Date()) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+
+      function activePeriod(date, periods) {
+        return periods.find((period) => date >= period.start && date < period.end) || null;
+      }
+
+      function renderCurrentPeriod() {
+        const today = isoToday();
+        const detail = activePeriod(today, state.data.timing.detailedPeriods);
+        const major = activePeriod(today, state.data.timing.majorPeriods);
+        const panel = query("#current-period");
+        const label = detail?.label || (major ? `${major.label}大運` : "報告時間範圍外");
+        const guidance = detail?.guidance || major?.theme || "以現實資訊安排你的下一步。";
+        query("strong", panel).textContent = label;
+        query("small", panel).textContent = `${guidance} · 瀏覽日期 ${new Date().toLocaleDateString("zh-TW")}`;
+      }
+
+      function showToast(message) {
+        const toast = query("#toast");
+        window.clearTimeout(state.toastTimer);
+        toast.textContent = message;
+        toast.hidden = false;
+        state.toastTimer = window.setTimeout(() => { toast.hidden = true; }, 2300);
+      }
+
+      function setTheme(theme, persist = true) {
+        const normalized = theme === "light" ? "light" : "dark";
+        document.documentElement.dataset.theme = normalized;
+        query('meta[name="theme-color"]').setAttribute("content", normalized === "light" ? "#f6f2e9" : "#08121f");
+        queryAll('[data-action="toggle-theme"]').forEach((button) => {
+          button.setAttribute("aria-label", normalized === "light" ? "切換為深色主題" : "切換為淺色主題");
+        });
+        if (persist) storage.set(STORAGE_KEYS.theme, normalized);
+      }
+
+      function initTheme() {
+        const stored = storage.get(STORAGE_KEYS.theme);
+        setTheme(stored || "dark", false);
+        queryAll('[data-action="toggle-theme"]').forEach((button) => button.addEventListener("click", () => {
+          setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+        }));
+      }
+
+      function setFontScale(scale, persist = true) {
+        const normalized = FONT_SCALES.includes(scale) ? scale : 1;
+        state.fontScale = normalized;
+        document.documentElement.style.setProperty("--font-scale", String(normalized));
+        if (persist) storage.set(STORAGE_KEYS.fontScale, normalized);
+      }
+
+      function initFontControls() {
+        const stored = Number(storage.get(STORAGE_KEYS.fontScale));
+        setFontScale(FONT_SCALES.includes(stored) ? stored : 1, false);
+        query("#font-decrease").addEventListener("click", () => {
+          const index = Math.max(0, FONT_SCALES.indexOf(state.fontScale) - 1);
+          setFontScale(FONT_SCALES[index]);
+          showToast(`字級 ${Math.round(FONT_SCALES[index] * 100)}%`);
+        });
+        query("#font-increase").addEventListener("click", () => {
+          const index = Math.min(FONT_SCALES.length - 1, FONT_SCALES.indexOf(state.fontScale) + 1);
+          setFontScale(FONT_SCALES[index]);
+          showToast(`字級 ${Math.round(FONT_SCALES[index] * 100)}%`);
+        });
+      }
+
+      function collapsedIds() {
+        return queryAll(".report-section.is-collapsed").map((section) => section.id);
+      }
+
+      function persistCollapsed() {
+        storage.set(STORAGE_KEYS.collapsed, JSON.stringify(collapsedIds()));
+      }
+
+      function setCollapsed(section, collapsed, persist = true) {
+        section.classList.toggle("is-collapsed", collapsed);
+        const button = query('[data-action="collapse-section"]', section);
+        if (button) {
+          button.setAttribute("aria-expanded", String(!collapsed));
+          button.setAttribute("aria-label", `${collapsed ? "展開" : "收合"}「${section.dataset.title}」章節`);
+        }
+        if (persist) persistCollapsed();
+      }
+
+      function savedCollapsed() {
+        try {
+          const parsed = JSON.parse(storage.get(STORAGE_KEYS.collapsed) || "[]");
+          return new Set(Array.isArray(parsed) ? parsed : []);
+        } catch (_) { return new Set(); }
+      }
+
+      function initSectionControls() {
+        const saved = savedCollapsed();
+        queryAll(".report-section").forEach((section) => setCollapsed(section, saved.has(section.id), false));
+        document.addEventListener("click", async (event) => {
+          const button = event.target.closest("[data-action]");
+          if (!button) return;
+          const section = button.closest(".report-section");
+          if (button.dataset.action === "collapse-section" && section) {
+            setCollapsed(section, !section.classList.contains("is-collapsed"));
+          }
+          if (button.dataset.action === "copy-section" && section) {
+            const url = `${window.location.href.split("#")[0]}#${section.id}`;
+            try {
+              await navigator.clipboard.writeText(url);
+              showToast(`已複製「${section.dataset.title}」章節連結`);
+            } catch (_) {
+              showToast("無法自動複製，請由網址列複製連結。");
+            }
+          }
+        });
+        query("#expand-all").addEventListener("click", () => {
+          queryAll(".report-section").forEach((section) => setCollapsed(section, false, false));
+          persistCollapsed();
+          showToast("已展開全部章節");
+        });
+        query("#collapse-all").addEventListener("click", () => {
+          queryAll(".report-section").forEach((section) => setCollapsed(section, true, false));
+          persistCollapsed();
+          showToast("已收合全部章節");
+        });
+      }
+
+      function openMenu() {
+        document.body.classList.add("is-menu-open");
+        query("#drawer-backdrop").hidden = false;
+        query("#mobile-menu-button").setAttribute("aria-expanded", "true");
+        window.setTimeout(() => query("#mobile-menu-close").focus(), 20);
+      }
+
+      function closeMenu(restoreFocus = false) {
+        document.body.classList.remove("is-menu-open");
+        query("#drawer-backdrop").hidden = true;
+        query("#mobile-menu-button").setAttribute("aria-expanded", "false");
+        if (restoreFocus) query("#mobile-menu-button").focus();
+      }
+
+      function initMenu() {
+        query("#mobile-menu-button").addEventListener("click", openMenu);
+        query("#mobile-menu-close").addEventListener("click", () => closeMenu(true));
+        query("#drawer-backdrop").addEventListener("click", () => closeMenu(true));
+        query("#chapter-nav").addEventListener("click", () => closeMenu());
+        window.addEventListener("resize", () => { if (window.innerWidth > 960) closeMenu(); });
+      }
+
+      function normalizeText(value) {
+        return String(value || "").normalize("NFKC").toLocaleLowerCase("zh-Hant").replace(/\s+/g, " ").trim();
+      }
+
+      function searchReport(phrase) {
+        const tokens = normalizeText(phrase).split(" ").filter(Boolean);
+        if (!tokens.length) return [];
+        return queryAll(".report-section").map((section) => {
+          const text = section.textContent.replace(/\s+/g, " ").trim();
+          const normalized = normalizeText(`${section.dataset.title} ${text}`);
+          if (!tokens.every((token) => normalized.includes(token))) return null;
+          const first = Math.min(...tokens.map((token) => normalized.indexOf(token)).filter((index) => index >= 0));
+          const start = Math.max(0, first - 52);
+          const snippet = `${start > 0 ? "…" : ""}${text.slice(start, start + 170)}${text.length > start + 170 ? "…" : ""}`;
+          return { id: section.id, title: section.dataset.title, snippet };
+        }).filter(Boolean);
+      }
+
+      function renderSearch() {
+        const input = query("#search-input");
+        const status = query("#search-status");
+        const list = query("#search-results");
+        const results = searchReport(input.value);
+        list.replaceChildren();
+        if (!normalizeText(input.value)) {
+          status.textContent = "輸入關鍵字開始搜尋。";
+          return;
+        }
+        status.textContent = results.length ? `找到 ${results.length} 個相關章節。` : "沒有找到相關章節。";
+        results.forEach((result) => {
+          const item = element("li");
+          const link = element("a", "search-result-link");
+          link.href = `#${result.id}`;
+          link.append(element("strong", "", result.title));
+          const snippet = element("p");
+          snippet.textContent = result.snippet;
+          link.append(snippet);
+          link.addEventListener("click", () => {
+            setCollapsed(document.getElementById(result.id), false);
+            closeSearch();
+          });
+          item.append(link);
+          list.append(item);
+        });
+      }
+
+      function openSearch() {
+        const dialog = query("#search-dialog");
+        state.lastFocused = document.activeElement;
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else dialog.setAttribute("open", "");
+        window.setTimeout(() => query("#search-input").focus(), 20);
+      }
+
+      function closeSearch() {
+        const dialog = query("#search-dialog");
+        if (typeof dialog.close === "function" && dialog.open) dialog.close();
+        else dialog.removeAttribute("open");
+      }
+
+      function initSearch() {
+        queryAll('[data-action="open-search"]').forEach((button) => button.addEventListener("click", openSearch));
+        query("#search-close").addEventListener("click", closeSearch);
+        query("#search-input").addEventListener("input", renderSearch);
+        query("#search-dialog").addEventListener("cancel", (event) => { event.preventDefault(); closeSearch(); });
+        document.addEventListener("keydown", (event) => {
+          const editable = event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || event.target?.isContentEditable;
+          if (event.key === "/" && !editable && !event.metaKey && !event.ctrlKey && !event.altKey) {
+            event.preventDefault();
+            openSearch();
+          }
+          if (event.key === "Escape" && document.body.classList.contains("is-menu-open")) closeMenu(true);
+        });
+      }
+
+      function setActiveSection(id) {
+        queryAll("#chapter-nav a").forEach((link) => {
+          if (link.dataset.section === id) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        });
+        storage.set(STORAGE_KEYS.lastSection, id);
+      }
+
+      function initObservers() {
+        const sections = queryAll(".report-section");
+        const lastId = storage.get(STORAGE_KEYS.lastSection);
+        const lastSection = lastId && document.getElementById(lastId);
+        const resume = query("#resume-button");
+        if (lastSection && lastId !== "overview") {
+          resume.hidden = false;
+          resume.textContent = `回到上次閱讀：${lastSection.dataset.title}`;
+          resume.addEventListener("click", () => {
+            setCollapsed(lastSection, false);
+            lastSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        }
+        if (!("IntersectionObserver" in window)) {
+          setActiveSection(sections[0]?.id || "overview");
+          return;
+        }
+        const visible = new Map();
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => entry.isIntersecting ? visible.set(entry.target.id, entry.intersectionRatio) : visible.delete(entry.target.id));
+          if (!visible.size) return;
+          const [active] = [...visible.entries()].sort((a, b) => b[1] - a[1])[0];
+          setActiveSection(active);
+        }, { rootMargin: "-15% 0px -62% 0px", threshold: [0.01, 0.2, 0.5] });
+        sections.forEach((section) => observer.observe(section));
+      }
+
+      function initScroll() {
+        const progress = query("#reading-progress span");
+        const scrollTop = query("#scroll-top");
+        const update = () => {
+          state.scrollTicking = false;
+          const total = document.documentElement.scrollHeight - window.innerHeight;
+          const value = total > 0 ? Math.min(100, Math.max(0, window.scrollY / total * 100)) : 100;
+          progress.style.width = `${value}%`;
+          scrollTop.hidden = window.scrollY < 720;
+        };
+        window.addEventListener("scroll", () => {
+          if (!state.scrollTicking) {
+            state.scrollTicking = true;
+            window.requestAnimationFrame(update);
+          }
+        }, { passive: true });
+        scrollTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+        update();
+      }
+
+      function initPrint() {
+        query("#print-button").addEventListener("click", () => window.print());
+        window.addEventListener("beforeprint", () => {
+          state.printCollapsed = collapsedIds();
+          state.printDetails = queryAll("details").map((details) => details.open);
+          queryAll(".report-section").forEach((section) => setCollapsed(section, false, false));
+          queryAll("details").forEach((details) => { details.open = true; });
+        });
+        window.addEventListener("afterprint", () => {
+          const collapsed = new Set(state.printCollapsed);
+          queryAll(".report-section").forEach((section) => setCollapsed(section, collapsed.has(section.id), false));
+          queryAll("details").forEach((details, index) => {
+            details.open = state.printDetails[index] ?? false;
+          });
+        });
+      }
+
+      function initHomeLinks() {
+        if (window.location.protocol !== "file:") return;
+        queryAll("[data-home-link]").forEach((link) => {
+          link.href = "https://bvr-star.onrender.com/";
+        });
+      }
+
+      function renderError(error) {
+        document.body.replaceChildren();
+        const stateNode = element("main", "error-state");
+        const homeLink = element("a", "primary-link", "回到首頁");
+        homeLink.href = window.location.protocol === "file:" ? "https://bvr-star.onrender.com/" : "/";
+        stateNode.append(
+          element("h1", "", "報告資料無法載入"),
+          element("p", "", "這份報告無法從頁面或這台裝置的 localStorage 還原。"),
+          homeLink,
+        );
+        stateNode.dataset.error = error.message;
+        document.body.append(stateNode);
+      }
+
+      function init() {
+        try {
+          initHomeLinks();
+          state.data = parseData();
+          renderReport(state.data);
+          renderNavigation();
+          renderCurrentPeriod();
+          initTheme();
+          initFontControls();
+          initSectionControls();
+          initMenu();
+          initSearch();
+          initObservers();
+          initScroll();
+          initPrint();
+          if (!state.reportPersisted) showToast("報告已開啟，但瀏覽器無法將它保存到 localStorage。");
+        } catch (error) {
+          renderError(error instanceof Error ? error : new Error(String(error)));
+        }
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+      else init();
+    })();
+  </script>
+</body>
+</html>
