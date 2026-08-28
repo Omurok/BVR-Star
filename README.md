@@ -25,8 +25,10 @@
 ## 公開 API
 
 - 通用表單：<https://bvr-star.onrender.com/>
+- AMP 導覽頁：<https://bvr-star.onrender.com/amp>
 - 自訂 GPT Action：<https://bvr-star.onrender.com/gpt/action-openapi.yaml>
 - 隱私政策：<https://bvr-star.onrender.com/privacy>
+- Authorized Digital Sellers：<https://bvr-star.onrender.com/ads.txt>
 - 互動文件：<https://bvr-star.onrender.com/docs>
 - OpenAPI：<https://bvr-star.onrender.com/openapi.json>
 - AI Prompt：<https://bvr-star.onrender.com/v1/prompts/full-reading?language=zh-TW>

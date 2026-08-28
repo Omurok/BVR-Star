@@ -134,6 +134,16 @@ def privacy_policy():
     return _asset_text("web", "privacy.html")
 
 
+@app.get("/amp", response_class=HTMLResponse, include_in_schema=False)
+def amp_landing_page():
+    return _asset_text("web", "amp.html")
+
+
+@app.get("/ads.txt", response_class=PlainTextResponse, include_in_schema=False)
+def authorized_digital_sellers():
+    return _asset_text("web", "ads.txt")
+
+
 @app.get("/assets/app.css", include_in_schema=False)
 def public_styles():
     return Response(_asset_text("web", "app.css"), media_type="text/css; charset=utf-8")
