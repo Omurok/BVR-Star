@@ -64,7 +64,13 @@ def build_vimshottari(
     reference = datetime.combine(reference_date, datetime.min.time(), UTC)
     start_lord = moon.zodiac.nakshatra_lord
     nakshatra_span = 360.0 / 27.0
-    elapsed = (moon.zodiac.longitude % nakshatra_span) / nakshatra_span
+    if birth_utc.tzinfo is None or birth_utc.utcoffset() is None:
+        raise TypeError("birth_utc must be timezone-aware")
+    birth_utc = birth_utc.astimezone(UTC)  # *_utc fields must carry UTC even for offset-aware input
+    # Derive elapsed from the placement's own nakshatra index: `longitude % span` returns ~span (not 0)
+    # at float-inexact nakshatra starts such as 40.0 deg, which would make the balance collapse to ~0.
+    elapsed = (moon.zodiac.longitude - moon.zodiac.nakshatra_index * nakshatra_span) / nakshatra_span
+    elapsed = min(max(elapsed, 0.0), 1.0 - 1e-12)
     balance = 1.0 - elapsed
     birth_lord_years = DASHA_YEARS[start_lord]
     birth_lord_start = birth_utc - timedelta(
